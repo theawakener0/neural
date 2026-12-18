@@ -1,0 +1,149 @@
+---
+---
+<section id="matrices" class="scroll-mt-24">
+  <div class="mx-auto max-w-3xl px-5">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase text-teal-deep font-semibold">Chapter 5 · Layers are matrices</p>
+    <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-3">A layer is a bundle of neurons</h2>
+    <p class="text-ink-soft text-lg mt-4 max-w-xl">Stack neurons side by side and their weights form a <strong class="text-ink">matrix</strong>. Sliding the numbers morphs the whole plane — that morphing <em>is</em> what a layer does to your data.</p>
+  </div>
+
+  <div class="mx-auto max-w-5xl px-5 mt-10">
+    <div class="rounded-2xl border border-line bg-white/70 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-8">
+      <div class="grid md:grid-cols-[1fr_1.15fr] gap-6 items-start">
+        <div class="dotgrid rounded-2xl border border-line/70 bg-paper/60">
+          <svg id="m-svg" viewBox="0 0 360 330" class="w-full h-auto block" role="img" aria-label="A grid morphed by a matrix">
+            <g id="m-grid"></g>
+            <line id="m-basis1" x1="180" y1="165" x2="180" y2="165" stroke="#0e8388" stroke-width="3.5" stroke-linecap="round" />
+            <line id="m-basis2" x1="180" y1="165" x2="180" y2="165" stroke="#f06444" stroke-width="3.5" stroke-linecap="round" />
+            <line id="m-vec" x1="180" y1="165" x2="180" y2="165" stroke="#21261f" stroke-width="2" stroke-dasharray="5 4" opacity="0.6" />
+            <line id="m-vec-out" x1="180" y1="165" x2="180" y2="165" stroke="#21261f" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="180" cy="165" r="4" fill="#21261f" />
+            <text x="330" y="325" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6a64">teal/coral = transformed axes</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <button data-m-preset="identity" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Identity</button>
+            <button data-m-preset="rotate" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Rotate 45°</button>
+            <button data-m-preset="squash" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Squash flat</button>
+            <button data-m-preset="flip" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Flip</button>
+          </div>
+
+          <div class="rounded-2xl border border-line bg-paper/70 p-4">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-ink-soft font-sans font-semibold mb-3">The matrix — each row is one neuron's weights</p>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-3 font-mono text-sm">
+              <div><div class="flex justify-between"><span class="text-teal-deep font-semibold">a</span><span id="m-a-val">1.0</span></div><input id="m-a" type="range" min="-2" max="2" step="0.1" value="1" class="w-full mt-1.5" /></div>
+              <div><div class="flex justify-between"><span class="text-teal-deep font-semibold">b</span><span id="m-b-val">0.0</span></div><input id="m-b" type="range" min="-2" max="2" step="0.1" value="0" class="w-full mt-1.5" /></div>
+              <div><div class="flex justify-between"><span class="text-coral-deep font-semibold">c</span><span id="m-c-val">0.0</span></div><input id="m-c" type="range" min="-2" max="2" step="0.1" value="0" class="w-full mt-1.5" /></div>
+              <div><div class="flex justify-between"><span class="text-coral-deep font-semibold">d</span><span id="m-d-val">1.0</span></div><input id="m-d" type="range" min="-2" max="2" step="0.1" value="1" class="w-full mt-1.5" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-3 font-mono text-sm mt-4 pt-4 border-t border-line">
+              <div><div class="flex justify-between"><span class="font-semibold">input x</span><span id="m-x-val">1.5</span></div><input id="m-x" type="range" min="-3" max="3" step="0.5" value="1.5" class="w-full mt-1.5" /></div>
+              <div><div class="flex justify-between"><span class="font-semibold">input y</span><span id="m-y-val">1.0</span></div><input id="m-y" type="range" min="-3" max="3" step="0.5" value="1" class="w-full mt-1.5" /></div>
+            </div>
+            <p class="font-mono text-sm mt-4 pt-3 border-t border-line leading-relaxed">
+              neuron 1: <span id="m-eq1" class="text-teal-deep font-semibold">–</span><br />
+              neuron 2: <span id="m-eq2" class="text-coral-deep font-semibold">–</span>
+            </p>
+          </div>
+
+          <p class="text-ink/90 leading-relaxed"><span class="font-mono text-sm">determinant = <span id="m-det" class="font-semibold text-ink">1.0</span></span><br /><span id="m-verdict">Area preserved — the plane is only turned.</span></p>
+
+          <details class="rounded-2xl border border-line bg-white/60 p-4">
+            <summary class="font-mono text-xs font-semibold cursor-pointer text-teal-deep">Go deeper — rows meet columns</summary>
+            <div class="text-sm text-ink-soft mt-3 space-y-2 leading-relaxed">
+              <p>Every output is one row dotted with the input — Chapter 4, repeated per neuron. Multiply a whole batch of inputs and you get the famous <span class="font-mono text-ink">y = Wx + b</span>: W mixes, b shifts (Chapter 2's bias, one per row).</p>
+              <p>A layer that only multiplies by a matrix can only turn/shear/flatten space — it can never truly <em>bend</em> it. Next chapter adds the bend.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+    <p class="text-left text-ink-soft mt-4 font-mono text-xs"><span class="text-ink font-semibold">Fig. 5</span> — a matrix morphs the plane; a layer is that morph, learned.</p>
+  </div>
+</section>
+
+<script>
+  import { pop } from '../scripts/sound';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const OX = 180, OY = 165, S = 40;
+  const sliders = {
+    a: $('m-a') as HTMLInputElement, b: $('m-b') as HTMLInputElement,
+    c: $('m-c') as HTMLInputElement, d: $('m-d') as HTMLInputElement,
+    x: $('m-x') as HTMLInputElement, y: $('m-y') as HTMLInputElement,
+  };
+  const val = (k: keyof typeof sliders) => Number(sliders[k].value);
+  const px = (x: number, y: number): [number, number] => [OX + x * S, OY - y * S];
+
+  function paintRange(r: HTMLInputElement) {
+    const min = Number(r.min), max = Number(r.max), v = Number(r.value);
+    r.style.setProperty('--fill', `${((v - min) / (max - min)) * 100}%`);
+  }
+
+  function render() {
+    Object.entries(sliders).forEach(([k, r]) => {
+      paintRange(r);
+      $(`m-${k}-val`).textContent = Number(r.value).toFixed(1);
+    });
+    const [a, b, c, d, x, y] = [val('a'), val('b'), val('c'), val('d'), val('x'), val('y')];
+    const apply = (vx: number, vy: number): [number, number] => [a * vx + b * vy, c * vx + d * vy];
+
+    // morphed grid
+    const grid = $('m-grid');
+    let html = '';
+    for (let g = -3; g <= 3; g++) {
+      const hPts: string[] = [], vPts: string[] = [];
+      for (let t = -3; t <= 3; t++) {
+        const [hx, hy] = apply(t, g); const [hpx, hpy] = px(hx, hy); hPts.push(`${hpx.toFixed(1)},${hpy.toFixed(1)}`);
+        const [vx, vy] = apply(g, t); const [vpx, vpy] = px(vx, vy); vPts.push(`${vpx.toFixed(1)},${vpy.toFixed(1)}`);
+      }
+      const major = g === 0;
+      html += `<polyline points="${hPts.join(' ')}" fill="none" stroke="#21261f" stroke-width="${major ? 1.4 : 0.9}" opacity="${major ? 0.4 : 0.18}" />`;
+      html += `<polyline points="${vPts.join(' ')}" fill="none" stroke="#21261f" stroke-width="${major ? 1.4 : 0.9}" opacity="${major ? 0.4 : 0.18}" />`;
+    }
+    grid.innerHTML = html;
+
+    const setArrow = (id: string, vx: number, vy: number) => {
+      const [tx, ty] = px(vx, vy);
+      const el = $(id);
+      el.setAttribute('x2', String(tx)); el.setAttribute('y2', String(ty));
+    };
+    setArrow('m-basis1', a, c);
+    setArrow('m-basis2', b, d);
+    setArrow('m-vec', x, y);
+    const [ox, oy] = apply(x, y);
+    setArrow('m-vec-out', ox, oy);
+
+    const o1 = a * x + b * y, o2 = c * x + d * y;
+    $('m-eq1').textContent = `${a.toFixed(1)}·${x.toFixed(1)} + ${b.toFixed(1)}·${y.toFixed(1)} = ${o1.toFixed(2)}`;
+    $('m-eq2').textContent = `${c.toFixed(1)}·${x.toFixed(1)} + ${d.toFixed(1)}·${y.toFixed(1)} = ${o2.toFixed(2)}`;
+
+    const det = a * d - b * c;
+    $('m-det').textContent = det.toFixed(1);
+    const verdict = $('m-verdict');
+    if (Math.abs(det) < 0.08) verdict.textContent = 'Determinant ≈ 0: the plane collapsed onto a line — information is destroyed. A learned matrix must avoid this.';
+    else if (det < -0.08) verdict.textContent = 'Negative determinant: the plane flipped over, like a page turned.';
+    else if (det > 1.35) verdict.textContent = 'Determinant > 1: areas grow — this layer amplifies.';
+    else if (det < 0.65) verdict.textContent = 'Determinant < 1: areas shrink — this layer compresses.';
+    else verdict.textContent = 'Determinant ≈ 1: area preserved — the plane is only turned or sheared.';
+  }
+  Object.values(sliders).forEach((r) => r.addEventListener('input', () => { render(); }));
+
+  const presets: Record<string, [number, number, number, number]> = {
+    identity: [1, 0, 0, 1],
+    rotate: [0.7, -0.7, 0.7, 0.7],
+    squash: [1, 1, 0.5, 0.5],
+    flip: [-1, 0, 0, 1],
+  };
+  document.querySelectorAll('[data-m-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [a, b, c, d] = presets[(btn as HTMLElement).dataset.mPreset!];
+      sliders.a.value = String(a); sliders.b.value = String(b);
+      sliders.c.value = String(c); sliders.d.value = String(d);
+      render(); pop(0.5);
+    });
+  });
+  render();
+</script>

@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NeuronVisualizer from '../components/NeuronVisualizer.astro';
+import BiasLine from '../components/BiasLine.astro';
+import TrainingTug from '../components/TrainingTug.astro';
+import Timeline from '../components/Timeline.astro';
+import DotProduct from '../components/DotProduct.astro';
+import MatrixPlayground from '../components/MatrixPlayground.astro';
+import Activations from '../components/Activations.astro';
+import DrawClassifier from '../components/DrawClassifier.astro';
+---
+<Layout>
+  <main id="top" class="pt-28 md:pt-36">
+    <!-- HERO -->
+    <section class="px-5">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="font-mono text-xs tracking-[0.25em] uppercase text-teal-deep font-semibold">An explorable story · no math required</p>
+        <h1 class="font-display font-bold text-5xl md:text-7xl leading-[1.02] mt-5">Can a machine<br /><span class="text-coral-deep">learn to think?</span></h1>
+        <p class="text-lg md:text-xl text-ink-soft mt-6 max-w-xl mx-auto">Poke a neuron. Free a stubborn line. Feel a mistake tug a network smarter. Scrub through 80 years — then <strong class="text-ink">train your own</strong> and try to break it.</p>
+        <div class="flex flex-wrap justify-center gap-3 mt-8">
+          <a href="#neuron" class="btn-press rounded-full bg-coral text-white font-bold px-7 py-3.5 shadow-none">Start ↓</a>
+          <a href="#build" class="btn-press rounded-full border border-line bg-white font-bold px-7 py-3.5 shadow-none">Jump to the build</a>
+        </div>
+      </div>
+
+      <!-- live mini-neuron -->
+      <div class="mx-auto max-w-md mt-14 rounded-2xl border border-line bg-white/70 px-8 py-9 shadow-[0_1px_3px_rgba(33,38,31,0.06)]" aria-hidden="true">
+        <svg viewBox="0 0 320 120" class="w-full h-auto block">
+          <line x1="30" y1="25" x2="132" y2="55" stroke="#1c2321" stroke-width="2" opacity="0.35" />
+          <line x1="30" y1="60" x2="132" y2="60" stroke="#1c2321" stroke-width="3.5" opacity="0.5" />
+          <line x1="30" y1="95" x2="132" y2="65" stroke="#1c2321" stroke-width="5" opacity="0.65" />
+          <line x1="188" y1="60" x2="282" y2="60" stroke="#1c2321" stroke-width="3" opacity="0.45" />
+          <circle cx="30" cy="25" r="10" fill="#FF6B4A" stroke="#1c2321" stroke-width="2" class="hero-node" />
+          <circle cx="30" cy="60" r="10" fill="#FF6B4A" stroke="#1c2321" stroke-width="2" class="hero-node" style="animation-delay:.4s" />
+          <circle cx="30" cy="95" r="10" fill="#FF6B4A" stroke="#1c2321" stroke-width="2" class="hero-node" style="animation-delay:.8s" />
+          <circle cx="160" cy="60" r="30" fill="#0E8388" fill-opacity="0.18" stroke="#1c2321" stroke-width="2.5" class="hero-core" />
+          <circle cx="160" cy="60" r="9" fill="#0E8388" stroke="#1c2321" stroke-width="2" />
+          <circle cx="294" cy="60" r="12" fill="#F2B63D" stroke="#1c2321" stroke-width="2" class="hero-node" style="animation-delay:1.2s" />
+        </svg>
+        <p class="text-center font-mono text-xs text-ink-soft mt-3">the whole story, in one picture: clues → weighted vote → guess</p>
+      </div>
+
+      <p class="text-center font-mono text-xs text-ink-soft mt-10">scroll · drag · bet · build — about 4 minutes, zero formulas</p>
+    </section>
+
+    <div class="space-y-28 md:space-y-36 mt-28 md:mt-36">
+      <NeuronVisualizer />
+      <BiasLine />
+      <TrainingTug />
+      <Timeline />
+    </div>
+
+    <!-- ACT II divider -->
+    <section class="px-5 mt-28 md:mt-36">
+      <div class="mx-auto max-w-3xl">
+        <p class="font-mono text-xs tracking-[0.25em] uppercase text-teal-deep font-semibold">Act II · Under the hood</p>
+        <h2 class="font-display font-bold text-4xl md:text-5xl leading-[1.05] mt-4">Same network, seen from inside</h2>
+        <p class="text-ink-soft text-lg mt-4 max-w-xl">Three ideas carry every neural network ever built: lists of numbers that match each other, matrices that mix them, and bends that make the mixing powerful. Each arrives exactly when the machine needs it — calculus included, no prerequisites assumed.</p>
+      </div>
+    </section>
+
+    <div class="space-y-28 md:space-y-36 mt-20 md:mt-24">
+      <DotProduct />
+      <MatrixPlayground />
+      <Activations />
+      <DrawClassifier />
+    </div>
+  </main>
+
+</Layout>

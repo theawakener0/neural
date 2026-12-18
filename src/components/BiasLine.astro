@@ -1,0 +1,180 @@
+---
+---
+<section id="bias" class="scroll-mt-24">
+  <div class="mx-auto max-w-3xl px-5">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase text-teal-deep font-semibold">Chapter 2 · The stubborn line</p>
+    <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-3">Why won’t this line cooperate?</h2>
+    <p class="text-ink-soft text-lg mt-4 max-w-xl">A neuron’s decision is a line separating two kinds of dots. But this line is <strong class="text-ink">pinned through the origin</strong> — it can tilt, never shift. <strong class="text-ink">Try to sort all 12 dots.</strong></p>
+  </div>
+
+  <div class="mx-auto max-w-3xl px-5 mt-10">
+    <div class="rounded-2xl border border-line bg-white/60 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-7">
+      <div class="dotgrid rounded-2xl border border-line/70 bg-paper/60">
+        <svg id="bias-svg" viewBox="0 0 560 330" class="w-full h-auto block touch-none select-none" role="img" aria-label="Two clusters of dots and a draggable separating line">
+          <defs>
+            <clipPath id="bias-clip"><rect x="46" y="14" width="500" height="292" rx="8" /></clipPath>
+          </defs>
+          <line x1="46" y1="306" x2="546" y2="306" stroke="#1c2321" stroke-width="1.5" opacity="0.35" />
+          <line x1="46" y1="14" x2="46" y2="306" stroke="#1c2321" stroke-width="1.5" opacity="0.35" />
+          <g clip-path="url(#bias-clip)">
+            <line id="bias-line-hit" x1="46" y1="306" x2="546" y2="60" stroke="transparent" stroke-width="26" style="cursor:grab" />
+            <line id="bias-line" x1="46" y1="306" x2="546" y2="60" stroke="#1c2321" stroke-width="3.5" stroke-linecap="round" />
+            <g id="bias-dots"></g>
+          </g>
+          <circle id="bias-pin" cx="46" cy="306" r="7" fill="#FF6B4A" stroke="#1c2321" stroke-width="2" />
+          <text x="58" y="300" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5b6660">pinned at origin</text>
+          <text id="bias-drag-hint" x="400" y="292" font-family="IBM Plex Mono, monospace" font-size="12" fill="#e04e2f">← grab the line!</text>
+        </svg>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 mt-5">
+        <div>
+          <label for="bias-slope" class="flex justify-between text-sm font-semibold">Tilt <span id="bias-slope-val" class="font-mono text-xs text-ink-soft">0.55</span></label>
+          <input id="bias-slope" type="range" min="0" max="1.4" step="0.01" value="0.55" class="w-full mt-2" />
+        </div>
+        <div>
+          <label for="bias-shift" class="flex justify-between text-sm font-semibold">Push (bias) <span id="bias-shift-val" class="font-mono text-xs text-coral-deep">locked at 0</span></label>
+          <input id="bias-shift" type="range" min="-1" max="5" step="0.05" value="0" class="w-full mt-2" disabled />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 mt-5">
+        <button id="bias-unlock" type="button" class="btn-press rounded-full bg-coral text-white font-bold px-5 py-2.5 shadow-none">Unlock the bias knob</button>
+        <p id="bias-sentence" class="font-mono text-sm flex-1 min-w-[220px]">Tilt can only get you so far…</p>
+        <span id="bias-stamp" class="hidden items-center gap-1.5 font-mono text-xs font-semibold text-teal-deep border border-teal/40 bg-teal/10 rounded-full px-3 py-1.5">
+          <svg class="check-draw w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L10 18 L20 6" stroke="#0a656a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          bias unlocked
+        </span>
+      </div>
+      <p class="mt-4 text-sm text-ink-soft">Sorted dots: <span id="bias-score" class="font-mono font-semibold text-ink text-base">6 / 12</span> <span id="bias-verdict" class="ml-2">The pinned line just can’t reach both clusters.</span></p>
+    </div>
+    <p class="text-left text-ink-soft mt-4 font-mono text-xs"><span class="text-ink font-semibold">Fig. 2</span> — bias is a constant “push” input (always 1) whose weight the neuron learns. One extra dial, much more freedom.</p>
+  </div>
+</section>
+
+<script>
+  import { thock, buzz, tick, chime } from '../scripts/sound';
+
+  const A: [number, number][] = [[0.7,3.9],[1.8,4.3],[3,4.9],[4.2,5.4],[5.5,5.7],[6.8,5.8]];
+  const B: [number, number][] = [[0.7,1.7],[1.8,2.1],[3,2.7],[4.2,3.2],[5.5,3.9],[6.8,4.4]];
+  const X0 = 46, X1 = 546, Y0 = 306, Y1 = 14, W = 8, H = 8;
+  const px = (x: number) => X0 + (x / W) * (X1 - X0);
+  const py = (y: number) => Y0 - (y / H) * (Y0 - Y1);
+  const pyToData = (clientY: number, svg: SVGSVGElement) => {
+    const r = svg.getBoundingClientRect();
+    const svgY = ((clientY - r.top) / r.height) * 330;
+    return ((Y0 - svgY) / (Y0 - Y1)) * H;
+  };
+
+  const svg = document.getElementById('bias-svg') as unknown as SVGSVGElement;
+  const dotsG = document.getElementById('bias-dots')!;
+  const line = document.getElementById('bias-line')!;
+  const lineHit = document.getElementById('bias-line-hit')!;
+  const slopeEl = document.getElementById('bias-slope') as HTMLInputElement;
+  const shiftEl = document.getElementById('bias-shift') as HTMLInputElement;
+  const scoreEl = document.getElementById('bias-score')!;
+  const verdictEl = document.getElementById('bias-verdict')!;
+  const sentenceEl = document.getElementById('bias-sentence')!;
+  const hintEl = document.getElementById('bias-drag-hint')!;
+
+  let unlocked = false;
+  let m = Number(slopeEl.value);
+  let b = 0;
+  let celebrated = false;
+
+  function paintRange(r: HTMLInputElement) {
+    const min = Number(r.min), max = Number(r.max), v = Number(r.value);
+    r.style.setProperty('--fill', `${((v - min) / (max - min)) * 100}%`);
+  }
+
+  function render() {
+    // dots
+    dotsG.innerHTML = '';
+    let correct = 0;
+    const mk = (pts: [number, number][], above: boolean, fill: string) => {
+      for (const [x, y] of pts) {
+        const boundary = m * x + b;
+        const ok = above ? y > boundary : y < boundary;
+        if (ok) correct++;
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', String(px(x))); c.setAttribute('cy', String(py(y)));
+        c.setAttribute('r', ok ? '8' : '8');
+        c.setAttribute('fill', fill);
+        c.setAttribute('stroke', ok ? '#1c2321' : '#e04e2f'); c.setAttribute('stroke-width', ok ? '1.5' : '3.5');
+        dotsG.appendChild(c);
+      }
+    };
+    mk(A, true, '#FF6B4A');
+    mk(B, false, '#0E8388');
+
+    // line endpoints (x=0 and x=8 in data coords)
+    line.setAttribute('x1', String(px(0))); line.setAttribute('y1', String(py(b)));
+    line.setAttribute('x2', String(px(8))); line.setAttribute('y2', String(py(m * 8 + b)));
+    lineHit.setAttribute('x1', String(px(0))); lineHit.setAttribute('y1', String(py(b)));
+    lineHit.setAttribute('x2', String(px(8))); lineHit.setAttribute('y2', String(py(m * 8 + b)));
+
+    // pin follows the line at x=0 once unlocked
+    const pin = document.getElementById('bias-pin')!;
+    pin.setAttribute('cy', String(py(b)));
+    pin.setAttribute('fill', unlocked ? '#0E8388' : '#FF6B4A');
+
+    scoreEl.textContent = `${correct} / 12`;
+    document.getElementById('bias-slope-val')!.textContent = m.toFixed(2);
+    document.getElementById('bias-shift-val')!.textContent = unlocked ? b.toFixed(1) : 'locked at 0';
+    paintRange(slopeEl); if (unlocked) paintRange(shiftEl);
+
+    if (correct === 12) {
+      verdictEl.textContent = 'Every dot sorted. That freed line is bias at work.';
+      sentenceEl.textContent = `Tilt ${m.toFixed(2)} + push ${b.toFixed(1)} = perfect separation.`;
+      if (!celebrated) { celebrated = true; chime(); }
+    } else if (correct >= 9) {
+      celebrated = false;
+      verdictEl.textContent = unlocked ? 'So close — nudge the push a little.' : 'Close… but one stubborn dot on each side. Tilt alone is stuck.';
+      sentenceEl.textContent = unlocked ? 'Drag the line itself, or slide the push.' : 'Tilt can only get you so far…';
+    } else {
+      celebrated = false;
+      verdictEl.textContent = 'The pinned line just can’t reach both clusters.';
+      sentenceEl.textContent = unlocked ? 'Drag the line up or down — feel the push.' : 'Tilt can only get you so far…';
+    }
+  }
+
+  slopeEl.addEventListener('input', () => { m = Number(slopeEl.value); render(); });
+  shiftEl.addEventListener('input', () => { b = Number(shiftEl.value); render(); tick(); });
+
+  document.getElementById('bias-unlock')!.addEventListener('click', (e) => {
+    if (unlocked) return;
+    unlocked = true;
+    shiftEl.disabled = false;
+    (e.currentTarget as HTMLButtonElement).textContent = 'Bias knob unlocked ✓';
+    (e.currentTarget as HTMLButtonElement).disabled = true;
+    (e.currentTarget as HTMLButtonElement).classList.add('opacity-60');
+    const stamp = document.getElementById('bias-stamp')!;
+    stamp.classList.remove('hidden'); stamp.classList.add('inline-flex');
+    const hint = hintEl.querySelector('text') ?? hintEl;
+    hint.textContent = 'now drag me up / down!';
+    thock();
+    render();
+  });
+
+  // drag the line vertically to change bias
+  let dragging = false, startY = 0, startB = 0;
+  lineHit.addEventListener('pointerdown', (e) => {
+    if (!unlocked) { buzz(); verdictEl.textContent = 'Pinned! Unlock the bias knob below first.'; return; }
+    dragging = true; startY = e.clientY; startB = b;
+    (e.target as Element).setPointerCapture(e.pointerId);
+    lineHit.style.cursor = 'grabbing';
+  });
+  lineHit.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const val = pyToData(e.clientY, svg) - pyToData((startY), svg);
+    b = Math.max(-1, Math.min(5, startB + val));
+    b = Math.round(b * 10) / 10;
+    shiftEl.value = String(b);
+    render();
+  });
+  const endDrag = () => { if (dragging) { dragging = false; lineHit.style.cursor = 'grab'; tick(); } };
+  lineHit.addEventListener('pointerup', endDrag);
+  lineHit.addEventListener('pointercancel', endDrag);
+
+  render();
+</script>

@@ -1,0 +1,160 @@
+---
+---
+<section id="vectors" class="scroll-mt-24">
+  <div class="mx-auto max-w-3xl px-5">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase text-teal-deep font-semibold">Chapter 4 · Data is a list of numbers</p>
+    <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-3">A dot product is a matching score</h2>
+    <p class="text-ink-soft text-lg mt-4 max-w-xl">Chapter 1's weighted vote was secretly geometry. Two arrows: teal is fixed, coral is yours. <strong class="text-ink">Drag the coral tip anywhere.</strong></p>
+  </div>
+
+  <div class="mx-auto max-w-5xl px-5 mt-10">
+    <div class="rounded-2xl border border-line bg-white/70 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-8">
+      <div class="grid md:grid-cols-[1.35fr_1fr] gap-6 items-start">
+        <div class="dotgrid rounded-2xl border border-line/70 bg-paper/60">
+          <svg id="v-svg" viewBox="0 0 540 350" class="w-full h-auto block touch-none select-none" role="img" aria-label="Two vectors from a common origin. Drag the coral vector tip.">
+            <defs>
+              <marker id="v-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0e8388" /></marker>
+              <marker id="v-arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f06444" /></marker>
+            </defs>
+            <line id="v-axis-x" x1="70" y1="230" x2="515" y2="230" stroke="#21261f" stroke-width="1.5" opacity="0.35" />
+            <line id="v-axis-y" x1="130" y1="330" x2="130" y2="25" stroke="#21261f" stroke-width="1.5" opacity="0.35" />
+            <path id="v-arc" d="" fill="none" stroke="#5f6a64" stroke-width="1.5" stroke-dasharray="3 3" />
+            <line id="v-proj" x1="0" y1="0" x2="0" y2="0" stroke="#21261f" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55" />
+            <line id="v-along" x1="130" y1="230" x2="130" y2="230" stroke="#0e8388" stroke-width="7" stroke-linecap="round" opacity="0.35" />
+            <line id="v-bvec" x1="130" y1="230" x2="130" y2="230" stroke="#0e8388" stroke-width="3.5" marker-end="url(#v-arrow-teal)" />
+            <line id="v-avec" x1="130" y1="230" x2="130" y2="230" stroke="#f06444" stroke-width="3.5" marker-end="url(#v-arrow-coral)" />
+            <circle id="v-tip-hit" r="20" fill="transparent" style="cursor:grab" />
+            <circle id="v-tip" r="10" fill="#f06444" stroke="#21261f" stroke-width="2" style="pointer-events:none" />
+            <circle cx="130" cy="230" r="5" fill="#21261f" />
+            <text x="140" y="252" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5f6a64">origin</text>
+            <text id="v-blabel" x="0" y="0" font-family="IBM Plex Mono, monospace" font-size="12" fill="#0a656a">fixed weights B</text>
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-2xl border border-line bg-paper/70 p-4 font-mono text-sm space-y-1.5">
+            <p class="text-[11px] uppercase tracking-widest text-ink-soft font-sans font-semibold">The matching calculation</p>
+            <p>your vector&nbsp;&nbsp;A = <span id="v-acomp" class="font-semibold">(2.0, 1.0)</span></p>
+            <p>fixed weights&nbsp;&nbsp;B = <span class="font-semibold">(0.87, 0.50)</span></p>
+            <p class="border-t border-line pt-2">A · B = <span id="v-calc" class="text-coral-deep font-semibold">–</span></p>
+            <p>angle between them ≈ <span id="v-angle" class="font-semibold">–</span></p>
+          </div>
+          <p id="v-verdict" class="text-ink/90 leading-relaxed min-h-[72px]">Drag the coral tip. The thick teal segment is how much of you lies along B — that length *is* the dot product.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="v-preset-same" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Same direction</button>
+            <button id="v-preset-perp" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Perpendicular · dot = 0</button>
+            <button id="v-preset-opp" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Opposite</button>
+          </div>
+          <details class="rounded-2xl border border-line bg-white/60 p-4 group">
+            <summary class="font-mono text-xs font-semibold cursor-pointer text-teal-deep">Go deeper — why this runs everything</summary>
+            <div class="text-sm text-ink-soft mt-3 space-y-2 leading-relaxed">
+              <p>A neuron from Chapter 1 computes exactly this: its inputs are one vector, its weights are the other. “Weighted vote” and “matching score” are the same number.</p>
+              <p>Divide the dot product by both lengths and you get <span class="font-mono text-ink">cos θ</span> — pure angle, no magnitude. Search engines and recommendation systems rank by this cosine similarity over millions of dimensions; a “vector” is just a list, so dragging in 2D generalizes unchanged.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+    <p class="text-left text-ink-soft mt-4 font-mono text-xs"><span class="text-ink font-semibold">Fig. 4</span> — the dot product measures agreement between two lists of numbers.</p>
+  </div>
+</section>
+
+<script>
+  import { pop, tick } from '../scripts/sound';
+
+  const svg = document.getElementById('v-svg') as unknown as SVGSVGElement;
+  const $ = (id: string) => document.getElementById(id)!;
+  const OX = 130, OY = 230, S = 42;              // origin px, px per unit (y up)
+  const B = { x: 0.87, y: 0.5 };                  // unit-ish fixed vector (angle ≈ 30°)
+  const BLEN = 4.2;
+  let A = { x: 2.6, y: 1.2 };
+  let dragging = false;
+
+  const toPx = (x: number, y: number): [number, number] => [OX + x * S, OY - y * S];
+  const toData = (clientX: number, clientY: number) => {
+    const r = svg.getBoundingClientRect();
+    const sx = ((clientX - r.left) / r.width) * 540;
+    const sy = ((clientY - r.top) / r.height) * 350;
+    return {
+      x: Math.max(-3.2, Math.min(6, (sx - OX) / S)),
+      y: Math.max(-3.2, Math.min(3.8, (OY - sy) / S)),
+    };
+  };
+
+  function render() {
+    const [bTipX, bTipY] = toPx(B.x * BLEN, B.y * BLEN);
+    const [aTipX, aTipY] = toPx(A.x, A.y);
+    const dot = A.x * B.x + A.y * B.y;
+    const lenA = Math.hypot(A.x, A.y);
+    const [footX, footY] = toPx(B.x * dot, B.y * dot);
+
+    const setLine = (id: string, x1: number, y1: number, x2: number, y2: number) => {
+      const el = $(id);
+      el.setAttribute('x1', String(x1)); el.setAttribute('y1', String(y1));
+      el.setAttribute('x2', String(x2)); el.setAttribute('y2', String(y2));
+    };
+    setLine('v-bvec', OX, OY, bTipX, bTipY);
+    setLine('v-avec', OX, OY, aTipX, aTipY);
+    setLine('v-proj', aTipX, aTipY, footX, footY);
+    setLine('v-along', OX, OY, footX, footY);
+    const tip = $('v-tip'), hit = $('v-tip-hit');
+    tip.setAttribute('cx', String(aTipX)); tip.setAttribute('cy', String(aTipY));
+    hit.setAttribute('cx', String(aTipX)); hit.setAttribute('cy', String(aTipY));
+    const bl = $('v-blabel');
+    bl.setAttribute('x', String(bTipX - 118)); bl.setAttribute('y', String(bTipY - 14));
+
+    // angle arc (screen coords: y flipped, so negate data angles)
+    const angB = -Math.atan2(B.y, B.x);
+    const angA = lenA < 0.05 ? angB : -Math.atan2(A.y, A.x);
+    let delta = angA - angB;
+    while (delta > Math.PI) delta -= 2 * Math.PI;
+    while (delta < -Math.PI) delta += 2 * Math.PI;
+    const R = 56;
+    const p1: [number, number] = [OX + R * Math.cos(angB), OY + R * Math.sin(angB)];
+    const p2: [number, number] = [OX + R * Math.cos(angA), OY + R * Math.sin(angA)];
+    $('v-arc').setAttribute('d', lenA < 0.05 ? '' : `M ${p1[0]} ${p1[1]} A ${R} ${R} 0 ${Math.abs(delta) > Math.PI ? 1 : 0} ${delta >= 0 ? 1 : 0} ${p2[0]} ${p2[1]}`);
+
+    const cos = lenA < 0.05 ? 0 : dot / lenA;
+    const deg = Math.round((Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI);
+    $('v-acomp').textContent = `(${A.x.toFixed(1)}, ${A.y.toFixed(1)})`;
+    $('v-calc').textContent = `${A.x.toFixed(1)}×0.87 + ${A.y.toFixed(1)}×0.50 = ${dot.toFixed(2)}`;
+    $('v-angle').textContent = `${deg}°`;
+
+    const v = $('v-verdict');
+    if (lenA < 0.05) v.textContent = 'That’s the zero vector — it matches nothing, even itself.';
+    else if (cos > 0.95) v.textContent = `Same direction — maximum agreement. Dot product is just your length here (${dot.toFixed(2)}).`;
+    else if (cos > 0.25) v.textContent = `Leaning together: positive match. The thick segment shows how much of A lies along B.`;
+    else if (Math.abs(cos) <= 0.12) v.textContent = `Perpendicular — dot product ≈ 0. B sees none of A, however long A gets.`;
+    else if (cos < -0.7) v.textContent = `Opposite — strongest disagreement. The projection lands behind the origin, so the dot goes negative.`;
+    else v.textContent = `Mostly against B — negative match. Rotate toward B and watch the thick segment grow.`;
+    return dot;
+  }
+
+  const hit = $('v-tip-hit'), tip = $('v-tip');
+  hit.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    (e.target as Element).setPointerCapture(e.pointerId);
+    hit.style.cursor = 'grabbing';
+    tick();
+  });
+  hit.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    A = toData(e.clientX, e.clientY);
+    render();
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    hit.style.cursor = 'grab';
+    pop(Math.min(1, Math.abs(render()) / 5));
+  };
+  hit.addEventListener('pointerup', endDrag);
+  hit.addEventListener('pointercancel', endDrag);
+  tip.addEventListener('pointerdown', () => {});
+
+  const preset = (x: number, y: number) => () => { A = { x, y }; render(); pop(0.6); };
+  $('v-preset-same').addEventListener('click', preset(3.1, 1.8));
+  $('v-preset-perp').addEventListener('click', preset(-1.5, 2.6));
+  $('v-preset-opp').addEventListener('click', preset(-2.9, -1.7));
+  render();
+</script>

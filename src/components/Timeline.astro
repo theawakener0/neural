@@ -1,0 +1,95 @@
+---
+import { eras } from '../data/history';
+---
+<section id="history" class="scroll-mt-24">
+  <div class="mx-auto max-w-3xl px-5">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase text-teal-deep font-semibold">Interlude · 80 years in a minute</p>
+    <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-3">Scrub through history</h2>
+    <p class="text-ink-soft text-lg mt-4 max-w-xl">Every era below is one of the tricks you just touched — the switch, the roadblock, the tug. <strong class="text-ink">Drag the knob.</strong></p>
+  </div>
+
+  <div class="mx-auto max-w-3xl px-5 mt-10">
+    <div class="rounded-2xl border border-line bg-white/60 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-6 md:p-8">
+      <div class="flex items-baseline gap-4 flex-wrap">
+        <span id="tl-year" class="font-display font-bold text-6xl md:text-7xl leading-none text-coral-deep">{eras[0].year}</span>
+        <div>
+          <h3 id="tl-title" class="font-display font-bold text-2xl leading-tight">{eras[0].title}</h3>
+          <p id="tl-who" class="font-mono text-xs uppercase tracking-widest text-ink-soft mt-1">{eras[0].who}</p>
+        </div>
+      </div>
+      <p id="tl-body" class="text-lg text-ink/90 mt-4 min-h-[96px]">{eras[0].body}</p>
+      <p class="mt-4 inline-block rounded-full bg-teal/10 border border-teal/30 text-teal-deep font-semibold text-sm px-3.5 py-1.5"><span class="font-mono text-[11px] uppercase tracking-widest mr-1.5">What changed</span><span id="tl-changed">{eras[0].changed}</span></p>
+
+      <div class="relative mt-10 mb-2 px-1">
+        <div class="absolute left-1 right-1 top-1/2 -translate-y-1/2 h-[3px] bg-line rounded"></div>
+        <div id="tl-track" class="absolute left-1 top-1/2 -translate-y-1/2 h-[3px] bg-coral rounded transition-all duration-300" style="width:0%"></div>
+        <div id="tl-dots" class="relative flex justify-between">
+          {eras.map((e, i) => (
+            <button type="button" data-tl-dot={i} aria-label={`Jump to ${e.year}: ${e.title}`} class="tl-dot btn-press relative w-5 h-5 rounded-full border border-ink bg-white grid place-items-center">
+              <span class="tl-dot-inner w-1.5 h-1.5 rounded-full bg-transparent"></span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <input id="tl-range" type="range" min="0" max={eras.length - 1} step="1" value="0" class="w-full mt-3" aria-label="Scrub through neural network history" />
+      <div class="flex justify-between font-mono text-[11px] text-ink-soft mt-1.5"><span>1943</span><span>1958</span><span>1969</span><span>1986</span><span>2012</span><span>2017</span><span>today</span></div>
+
+      <div class="flex gap-2 mt-6">
+        <button id="tl-prev" type="button" class="btn-press rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold shadow-none">← Before</button>
+        <button id="tl-next" type="button" class="btn-press rounded-full bg-ink text-paper px-4 py-2 text-sm font-bold shadow-none">After →</button>
+        <span id="tl-count" class="ml-auto font-mono text-xs text-ink-soft self-center">era 1 of 7</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { eras } from '../data/history';
+  import { tick } from '../scripts/sound';
+
+  const range = document.getElementById('tl-range') as HTMLInputElement;
+  const yearEl = document.getElementById('tl-year')!;
+  const titleEl = document.getElementById('tl-title')!;
+  const whoEl = document.getElementById('tl-who')!;
+  const bodyEl = document.getElementById('tl-body')!;
+  const changedEl = document.getElementById('tl-changed')!;
+  const trackEl = document.getElementById('tl-track')!;
+  const countEl = document.getElementById('tl-count')!;
+  let idx = 0;
+
+  function paintRange(r: HTMLInputElement) {
+    const min = Number(r.min), max = Number(r.max), v = Number(r.value);
+    r.style.setProperty('--fill', `${((v - min) / (max - min)) * 100}%`);
+  }
+
+  function show(i: number) {
+    idx = Math.max(0, Math.min(eras.length - 1, i));
+    const e = eras[idx];
+    yearEl.textContent = String(e.year);
+    titleEl.textContent = e.title;
+    whoEl.textContent = e.who;
+    bodyEl.textContent = e.body;
+    changedEl.textContent = e.changed;
+    range.value = String(idx);
+    paintRange(range);
+    trackEl.style.width = `${(idx / (eras.length - 1)) * 100}%`;
+    countEl.textContent = `era ${idx + 1} of ${eras.length}`;
+    document.querySelectorAll('.tl-dot').forEach((d, j) => {
+      const inner = d.querySelector('.tl-dot-inner') as HTMLElement;
+      const active = j === idx;
+      d.classList.toggle('scale-125', active);
+      (d as HTMLElement).style.background = active ? '#FF6B4A' : '#fff';
+      inner.style.background = active ? '#fff' : 'transparent';
+    });
+    (document.getElementById('tl-prev') as HTMLButtonElement).disabled = idx === 0;
+    (document.getElementById('tl-next') as HTMLButtonElement).disabled = idx === eras.length - 1;
+  }
+
+  range.addEventListener('input', () => { show(Number(range.value)); tick(); });
+  document.getElementById('tl-prev')!.addEventListener('click', () => { show(idx - 1); tick(); });
+  document.getElementById('tl-next')!.addEventListener('click', () => { show(idx + 1); tick(); });
+  document.querySelectorAll('[data-tl-dot]').forEach((d) => {
+    d.addEventListener('click', () => { show(Number((d as HTMLElement).dataset.tlDot)); tick(); });
+  });
+  show(0);
+</script>

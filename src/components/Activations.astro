@@ -1,0 +1,195 @@
+---
+---
+<section id="activations" class="scroll-mt-24">
+  <div class="mx-auto max-w-3xl px-5">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase text-teal-deep font-semibold">Chapter 6 · The bend</p>
+    <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-3">Without a bend, depth is pointless</h2>
+    <p class="text-ink-soft text-lg mt-4 max-w-xl">After the weighted vote, a neuron passes its answer through a small curve — its <strong class="text-ink">activation</strong>. That bend is the only reason stacking layers buys you anything.</p>
+  </div>
+
+  <div class="mx-auto max-w-5xl px-5 mt-10">
+    <div class="rounded-2xl border border-line bg-white/70 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-8">
+      <div class="grid md:grid-cols-[1.35fr_1fr] gap-6 items-start">
+        <div class="dotgrid rounded-2xl border border-line/70 bg-paper/60">
+          <svg id="act-svg" viewBox="0 0 520 300" class="w-full h-auto block" role="img" aria-label="Activation function curve">
+            <line x1="70" y1="150" x2="490" y2="150" stroke="#21261f" stroke-width="1.5" opacity="0.35" />
+            <line x1="280" y1="20" x2="280" y2="275" stroke="#21261f" stroke-width="1.5" opacity="0.35" />
+            <text x="483" y="140" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6a64">vote →</text>
+            <text x="290" y="34" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6a64">output</text>
+            <path id="act-curve" d="" fill="none" stroke="#0e8388" stroke-width="3.5" stroke-linecap="round" />
+            <line id="act-drop" x1="0" y1="0" x2="0" y2="0" stroke="#f06444" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line id="act-across" x1="0" y1="0" x2="0" y2="0" stroke="#f06444" stroke-width="1.5" stroke-dasharray="4 4" />
+            <circle id="act-point" r="9" fill="#f06444" stroke="#21261f" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Choose an activation function">
+            <button data-act="sigmoid" type="button" class="act-btn btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Sigmoid</button>
+            <button data-act="relu" type="button" class="act-btn btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">ReLU</button>
+            <button data-act="tanh" type="button" class="act-btn btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Tanh</button>
+            <button data-act="linear" type="button" class="act-btn btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Linear</button>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-semibold"><label for="act-x">Vote (weighted sum)</label><span id="act-x-val" class="font-mono text-xs">1.5</span></div>
+            <input id="act-x" type="range" min="-6" max="6" step="0.1" value="1.5" class="w-full mt-2" />
+          </div>
+          <p class="font-mono text-sm">output = <span id="act-out" class="font-semibold text-coral-deep">–</span></p>
+          <p id="act-personality" class="text-ink/90 leading-relaxed min-h-[72px]">Squashes any vote into 0…1 — a confidence dial. Extreme votes saturate near the ends.</p>
+          <details class="rounded-2xl border border-line bg-white/60 p-4">
+            <summary class="font-mono text-xs font-semibold cursor-pointer text-teal-deep">Go deeper — flat spots and learning</summary>
+            <div class="text-sm text-ink-soft mt-3 space-y-2 leading-relaxed">
+              <p>Where a curve is flat, its slope is ≈0 — and slope is what carries the learning tug backwards (Chapter 3). Saturated sigmoids therefore learn slowly; ReLU stays at slope 1 for positives, which is why modern nets prefer it.</p>
+              <p>Softmax, next Act, is the multi-output cousin of sigmoid: it turns a list of votes into probabilities that sum to 1.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- XOR stacking proof -->
+      <div class="mt-8 pt-7 border-t border-line grid md:grid-cols-[1fr_1.2fr] gap-6 items-center">
+        <div>
+          <h3 class="font-display font-bold text-2xl">The bend, earning its keep</h3>
+          <p class="text-ink-soft mt-2 leading-relaxed">Four dots, two classes, opposite corners match. One straight line tops out at 3 of 4. Toggle the bend and watch the boundary learn to turn a corner.</p>
+          <div class="flex gap-2 mt-4">
+            <button id="act-bend-off" type="button" class="btn-press rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold shadow-none">Linear only</button>
+            <button id="act-bend-on" type="button" class="btn-press rounded-full bg-ink text-paper px-4 py-2 text-sm font-bold shadow-none">Add the bend</button>
+          </div>
+          <p class="mt-4 font-mono text-sm">sorted: <span id="act-xor-score" class="font-semibold text-ink">3 / 4</span></p>
+          <p id="act-xor-note" class="text-sm text-ink-soft mt-1">A stack of purely linear layers is still just one line in disguise — depth adds nothing.</p>
+        </div>
+        <div class="dotgrid rounded-2xl border border-line/70 bg-paper/60">
+          <svg id="xor-svg" viewBox="0 0 430 300" class="w-full h-auto block" role="img" aria-label="XOR pattern: matching corners.">
+            <rect x="90" y="30" width="250" height="240" fill="none" stroke="#21261f" stroke-width="1.5" opacity="0.35" />
+            <clipPath id="xor-clip"><rect x="90" y="30" width="250" height="240" /></clipPath>
+            <g id="xor-lines" clip-path="url(#xor-clip)"></g>
+            <g id="xor-dots"></g>
+            <text x="215" y="292" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6a64">matching corners share a class</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <p class="text-left text-ink-soft mt-4 font-mono text-xs"><span class="text-ink font-semibold">Fig. 6</span> — activations bend the vote; bends make depth powerful.</p>
+  </div>
+</section>
+
+<script>
+  import { pop, tick } from '../scripts/sound';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  type FuncName = 'sigmoid' | 'relu' | 'tanh' | 'linear';
+  const FUNCS: Record<FuncName, (x: number) => number> = {
+    sigmoid: (x) => 1 / (1 + Math.exp(-x)),
+    relu: (x) => Math.max(0, x),
+    tanh: (x) => Math.tanh(x),
+    linear: (x) => x,
+  };
+  const PERSONALITY: Record<FuncName, string> = {
+    sigmoid: 'Squashes any vote into 0…1 — a confidence dial. Extreme votes saturate near the ends.',
+    relu: 'Keeps positives exactly, zeroes negatives. A hinge: simple, fast, and the modern workhorse.',
+    tanh: 'Like sigmoid but centred on 0, so neurons can vote for or against (−1…1).',
+    linear: 'No bend at all — the vote passes through unchanged. Stacking these collapses to one line.',
+  };
+  let current: FuncName = 'sigmoid';
+
+  const YC = 150;
+  // per-function display range so Linear/ReLU keep their true slope instead of clipping flat
+  const RANGE: Record<FuncName, number> = { sigmoid: 1.15, tanh: 1.15, relu: 6.2, linear: 6.2 };
+  const toX = (x: number) => 280 + (x / 6) * 210;
+  const toY = (y: number, range: number) => YC - Math.max(-range, Math.min(range, y)) * (122 / range);
+  const slider = $('act-x') as HTMLInputElement;
+
+  function paintRange(r: HTMLInputElement) {
+    const min = Number(r.min), max = Number(r.max), v = Number(r.value);
+    r.style.setProperty('--fill', `${((v - min) / (max - min)) * 100}%`);
+  }
+
+  function renderCurve() {
+    const f = FUNCS[current];
+    const range = RANGE[current];
+    let d = '';
+    for (let i = 0; i <= 80; i++) {
+      const x = -6 + (i / 80) * 12;
+      d += `${i === 0 ? 'M' : 'L'} ${toX(x).toFixed(1)} ${toY(f(x), range).toFixed(1)} `;
+    }
+    $('act-curve').setAttribute('d', d);
+    const xv = Number(slider.value);
+    const yv = f(xv);
+    const px = toX(xv), py = toY(yv, range);
+    const pt = $('act-point');
+    pt.setAttribute('cx', String(px)); pt.setAttribute('cy', String(py));
+    const drop = $('act-drop'), across = $('act-across');
+    drop.setAttribute('x1', String(px)); drop.setAttribute('y1', String(py));
+    drop.setAttribute('x2', String(px)); drop.setAttribute('y2', String(YC));
+    across.setAttribute('x1', String(280)); across.setAttribute('y1', String(py));
+    across.setAttribute('x2', String(px)); across.setAttribute('y2', String(py));
+    $('act-x-val').textContent = xv.toFixed(1);
+    $('act-out').textContent = yv.toFixed(2);
+    $('act-personality').textContent = PERSONALITY[current];
+    paintRange(slider);
+    document.querySelectorAll('.act-btn').forEach((b) => {
+      const active = (b as HTMLElement).dataset.act === current;
+      b.classList.toggle('bg-ink', active);
+      b.classList.toggle('text-paper', active);
+      b.classList.toggle('bg-white', !active);
+    });
+  }
+  slider.addEventListener('input', renderCurve);
+  document.querySelectorAll('.act-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      current = (b as HTMLElement).dataset.act as FuncName;
+      renderCurve(); pop(0.5);
+    });
+  });
+
+  // ---- XOR stacking proof ----
+  const XO = 90, YO = 30, XS = 250, YS2 = 240; // square: data (0..1, 0..1) -> px (y down = 1-dataY)
+  const dx = (v: number) => XO + v * XS;
+  const dy = (v: number) => YO + (1 - v) * YS2;
+  const XOR_PTS: [number, number, number][] = [
+    // dataX, dataY, label (0 teal, 1 coral); matching corners share label
+    [0.08, 0.08, 0], [0.92, 0.92, 0], [0.08, 0.92, 1], [0.92, 0.08, 1],
+  ];
+  let bend = false;
+
+  function renderXor() {
+    const dots = $('xor-dots');
+    dots.innerHTML = XOR_PTS.map(([x, y, label]) => {
+      const good = bend ? true : !(x < 0.5 && y < 0.5 ? label === 1 : false) && !((x > 0.5 && y > 0.5) && label === 1);
+      // linear boundary used: x + y = 0.45 separates only the origin corner (3/4 with the drawn line)
+      const linearGood = label === 0 ? x + y < 0.45 : x + y >= 0.45;
+      const ok = bend ? true : linearGood;
+      void good;
+      return `<circle cx="${dx(x)}" cy="${dy(y)}" r="13" fill="${label === 0 ? '#0e8388' : '#f06444'}" stroke="${ok ? '#21261f' : '#d94f30'}" stroke-width="${ok ? 1.5 : 3.5}" />
+        <text x="${dx(x)}" y="${dy(y) + 4}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#fff">${label}</text>`;
+    }).join('');
+
+    const lines = $('xor-lines');
+    if (!bend) {
+      // one straight line x + y = 0.45 (extended), isolating only the origin corner
+      lines.innerHTML = `<line x1="${dx(-0.1)}" y1="${dy(0.55)}" x2="${dx(0.55)}" y2="${dy(-0.1)}" stroke="#21261f" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" />
+        <text x="${dx(0.62)}" y="${dy(0.02)}" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6a64">one straight line</text>`;
+      $('act-xor-score').textContent = '3 / 4';
+      $('act-xor-note').textContent = 'One straight line can rescue at most one corner. The top-right “0” still lands on the wrong side.';
+    } else {
+      // two bent segments: around the origin corner and around the far corner
+      lines.innerHTML = `
+        <path d="M ${dx(-0.05)} ${dy(0.5)} L ${dx(0.5)} ${dy(0.5)} L ${dx(0.5)} ${dy(-0.05)}" fill="none" stroke="#21261f" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M ${dx(0.5)} ${dy(1.05)} L ${dx(0.5)} ${dy(0.55)} L ${dx(1.05)} ${dy(0.55)}" fill="none" stroke="#21261f" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="${dx(0.58)}" y="${dy(0.18)}" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6a64">the boundary bends</text>`;
+      $('act-xor-score').textContent = '4 / 4';
+      $('act-xor-note').textContent = 'With a bend, hidden neurons carve out each corner separately — matching corners finally share a side.';
+    }
+    $('act-bend-on').classList.toggle('bg-ink', bend);
+    $('act-bend-on').classList.toggle('text-paper', bend);
+    $('act-bend-on').classList.toggle('bg-white', !bend);
+    $('act-bend-off').classList.toggle('bg-ink', !bend);
+    $('act-bend-off').classList.toggle('text-paper', !bend);
+    $('act-bend-off').classList.toggle('bg-white', bend);
+  }
+  $('act-bend-on').addEventListener('click', () => { bend = true; renderXor(); pop(0.8); });
+  $('act-bend-off').addEventListener('click', () => { bend = false; renderXor(); tick(); });
+
+  renderCurve();
+  renderXor();
+</script>

@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+interface Props { title?: string }
+const { title = 'Meet the Machine Brain — a playable neural network story' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content="A playful, hands-on story of how neural networks think — poke neurons, free a line with bias, feel backpropagation, then train your own." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='%23FF6B4A'/><circle cx='50' cy='50' r='14' fill='%23FAF7F1'/></svg>" />
+</head>
+<body>
+  <div id="progress" class="fixed top-0 left-0 h-1 bg-coral z-50 transition-[width] duration-100" style="width:0%"></div>
+  <header class="fixed top-0 inset-x-0 z-40 backdrop-blur bg-paper/80 border-b border-line/70">
+    <div class="mx-auto max-w-6xl px-5 h-14 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight">
+        <span class="relative flex-none w-6 h-6 rounded-full bg-coral grid place-items-center"><span class="w-2 h-2 rounded-full bg-paper"></span></span>
+        Meet the Machine Brain
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-ink-soft">
+        <a class="hover:text-ink" href="#neuron">A neuron</a>
+        <a class="hover:text-ink" href="#bias">Bias</a>
+        <a class="hover:text-ink" href="#training">Learning</a>
+        <a class="hover:text-ink" href="#history">History</a>
+        <a class="hover:text-ink" href="#vectors">Under the hood</a>
+        <a class="hover:text-ink" href="#build">Build yours</a>
+      </nav>
+      <button id="sound-toggle" type="button" aria-pressed="true" class="btn-press flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1.5 text-xs font-mono font-semibold shadow-none">
+        <span id="sound-icon" aria-hidden="true">♪</span><span id="sound-label">sound on</span>
+      </button>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="border-t border-line mt-24">
+    <div class="mx-auto max-w-3xl px-5 py-12 text-center space-y-3">
+      <p class="font-display text-xl">You didn’t just read about neural networks.</p>
+      <p class="text-ink-soft">You poked one, freed a line, felt a mistake pull it smarter, scrubbed through 80 years — and trained one yourself.</p>
+      <p class="text-xs font-mono text-ink-soft pt-4">Ideas inspired by Karpathy’s “Hacker’s guide”, IBM’s neural networks explainer, and Tariq Rashid’s “Make Your Own Neural Network”. All words, diagrams & code here are original.</p>
+    </div>
+  </footer>
+
+  <script>
+    import { isSoundEnabled, setSoundEnabled } from '../scripts/sound';
+    const btn = document.getElementById('sound-toggle')!;
+    const label = document.getElementById('sound-label')!;
+    const icon = document.getElementById('sound-icon')!;
+    const paint = () => {
+      const on = isSoundEnabled();
+      btn.setAttribute('aria-pressed', String(on));
+      label.textContent = on ? 'sound on' : 'sound off';
+      icon.textContent = on ? '♪' : '—';
+      icon.style.opacity = on ? '1' : '0.4';
+    };
+    btn.addEventListener('click', () => { setSoundEnabled(!isSoundEnabled()); paint(); });
+    paint();
+
+    const bar = document.getElementById('progress')!;
+    const onScroll = () => {
+      const h = document.documentElement;
+      const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+      bar.style.width = `${Math.round(p * 100)}%`;
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

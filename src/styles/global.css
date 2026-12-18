@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf7f1;
+  --color-paper-deep: #f3eee3;
+  --color-ink: #21261f;
+  --color-ink-soft: #5f6a64;
+  --color-line: #e0d9c8;
+  --color-coral: #f06444;
+  --color-coral-deep: #d94f30;
+  --color-teal: #0e8388;
+  --color-teal-deep: #0a656a;
+  --color-amber: #e8a93d;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: #f6d9d2;
+}
+
+/* Consistent, visible focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* Fine graph paper — plots and the drawing pad only, kept very quiet */
+.dotgrid {
+  background-image: radial-gradient(#e9e1cf 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Tactile but flat buttons */
+.btn-press {
+  transition: transform 160ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out;
+}
+.btn-press:active {
+  transform: scale(0.985);
+}
+
+/* Range inputs, shared look */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-teal) var(--fill, 50%), #e7e0cf var(--fill, 50%));
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fffdf8;
+  border: 1.5px solid var(--color-ink);
+  cursor: grab;
+  transition: transform 160ms ease-out;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fffdf8;
+  border: 1.5px solid var(--color-ink);
+  cursor: grab;
+}
+input[type="range"]:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 4px;
+}
+
+/* Draggable numbers in prose */
+.drag-num {
+  border-bottom: 2px dotted var(--color-coral);
+  color: var(--color-coral-deep);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  cursor: ns-resize;
+  touch-action: none;
+  padding: 0 1px;
+}
+
+/* Pulse traveller for the neuron stage — travels along its wire when fired */
+@keyframes pulse-travel {
+  0% { transform: translateX(0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(120px) scale(1.1); opacity: 0; }
+}
+.pulse-dot {
+  animation: pulse-travel 480ms ease-out forwards;
+}
+
+@keyframes draw-check {
+  to { stroke-dashoffset: 0; }
+}
+.check-draw path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: draw-check 500ms ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pulse-dot { animation: none; }
+  .check-draw path { animation-duration: 0.01ms; stroke-dashoffset: 0; }
+  .btn-press { transition: none; }
+}

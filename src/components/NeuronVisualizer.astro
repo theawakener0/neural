@@ -1,0 +1,262 @@
+---
+---
+<section id="neuron" class="scroll-mt-24">
+  <div class="mx-auto max-w-3xl px-5">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase text-teal-deep font-semibold">Chapter 1 · One neuron</p>
+    <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-3">Can one tiny switch make a decision?</h2>
+    <p class="text-ink-soft text-lg mt-4 max-w-xl">Meet one artificial neuron. It collects clues, weighs each one, adds them up… and fires. <strong class="text-ink">Slide the clues, then press Fire.</strong></p>
+  </div>
+
+  <div class="mx-auto max-w-5xl px-5 mt-10">
+    <div class="rounded-2xl border border-line bg-white/70 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-8" aria-label="Interactive neuron playground">
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button data-nv-preset="cat" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Definitely a cat</button>
+        <button data-nv-preset="not" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Definitely not</button>
+        <button data-nv-preset="mystery" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">A mystery…</button>
+        <span class="ml-auto font-mono text-xs text-ink-soft self-center hidden sm:block">weights shown as wire thickness</span>
+      </div>
+
+      <div id="nv-grid" class="relative grid md:grid-cols-[1.25fr_130px_auto_auto_1fr] items-center gap-4 md:gap-2">
+        <svg id="nv-wires" class="pointer-events-none absolute inset-0 w-full h-full hidden md:block" aria-hidden="true"></svg>
+        <!-- inputs -->
+        <div class="space-y-4 relative z-10" id="nv-inputs">
+          <div class="nv-row rounded-2xl border border-line bg-white/80 p-3 transition-shadow">
+            <div class="flex justify-between text-sm font-semibold"><label for="nv-ears">Pointy ears</label><span class="font-mono text-xs text-ink-soft">weight 0.6</span></div>
+            <input id="nv-ears" type="range" min="0" max="10" step="1" value="8" class="w-full mt-2" />
+          </div>
+          <div class="nv-row rounded-2xl border border-line bg-white/80 p-3 transition-shadow">
+            <div class="flex justify-between text-sm font-semibold"><label for="nv-whiskers">Whiskers</label><span class="font-mono text-xs text-ink-soft">weight 1.0</span></div>
+            <input id="nv-whiskers" type="range" min="0" max="10" step="1" value="7" class="w-full mt-2" />
+          </div>
+          <div class="nv-row rounded-2xl border border-line bg-white/80 p-3 transition-shadow">
+            <div class="flex justify-between text-sm font-semibold"><label for="nv-purr">Purring</label><span class="font-mono text-xs text-ink-soft">weight 1.4</span></div>
+            <p class="font-mono text-[10px] text-coral-deep mt-0.5">loudest clue ↑</p>
+            <input id="nv-purr" type="range" min="0" max="10" step="1" value="3" class="w-full mt-2" />
+          </div>
+          <div id="nv-bias-row" class="rounded-2xl border border-coral/40 bg-coral/5 p-3">
+            <div class="flex justify-between items-baseline gap-2 text-sm font-semibold"><label for="nv-bias">Innate push <span class="text-coral-deep">(bias)</span></label><span id="nv-bias-val" class="font-mono text-xs">0</span></div>
+            <input id="nv-bias" type="range" min="-3" max="3" step="1" value="0" class="w-full mt-2" />
+          </div>
+        </div>
+
+        <!-- spacer giving the fan-in wires room to be diagonal -->
+        <div class="hidden md:block" aria-hidden="true"></div>
+
+        <!-- neuron -->
+        <div class="flex flex-col items-center relative z-10">
+          <button id="nv-fire" type="button" class="btn-press relative w-36 h-36 md:w-40 md:h-40 rounded-full border border-ink grid place-items-center text-center overflow-hidden bg-white" aria-label="Fire the neuron">
+            <span id="nv-fill" class="absolute inset-x-0 bottom-0 bg-teal/25 transition-all duration-500" style="height:0%"></span>
+            <span class="relative">
+              <span id="nv-pct" class="font-mono font-semibold text-2xl block">0%</span>
+              <span class="text-[11px] font-mono uppercase tracking-widest text-ink-soft">vote for cat</span>
+            </span>
+          </button>
+          <button id="nv-fire2" type="button" class="btn-press mt-4 rounded-full bg-coral text-white font-bold px-6 py-2.5 shadow-none">Fire the neuron</button>
+        </div>
+
+        <!-- connector to output -->
+        <div class="hidden md:flex w-[70px] items-center" aria-hidden="true"><div class="h-[3px] flex-1 bg-ink/25 rounded"></div><div class="w-0 h-0 border-y-[7px] border-y-transparent border-l-[12px] border-l-ink/40"></div></div>
+
+        <!-- output -->
+        <div class="flex flex-col items-center text-center relative z-10">
+          <div id="nv-lamp" class="w-24 h-24 rounded-full border border-ink shadow-none grid place-items-center bg-paper-deep transition-all duration-300 overflow-hidden relative">
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#21261f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 19 L11 8 L21 13" /><path d="M35 19 L37 8 L27 13" />
+              <circle cx="24" cy="27" r="12" />
+              <circle cx="20" cy="26" r="1" fill="#21261f" /><circle cx="28" cy="26" r="1" fill="#21261f" />
+              <path d="M14 29 L8 31 M14 32 L9 35 M34 29 L40 31 M34 32 L39 35" stroke-width="1.2" opacity="0.6" />
+            </svg>
+          </div>
+          <p id="nv-verdict" class="font-display font-bold text-2xl mt-3">Not enough clues</p>
+          <p id="nv-explain" class="text-sm text-ink-soft max-w-[220px] mt-1">Slide the clues and fire. Loud clues count more than quiet ones.</p>
+        </div>
+      </div>
+
+      <!-- vote meter -->
+      <div class="mt-7">
+        <div class="flex justify-between font-mono text-[11px] uppercase tracking-widest text-ink-soft"><span>not a cat</span><span>vote meter</span><span>cat</span></div>
+        <div class="h-3 rounded-full bg-paper-deep border border-line overflow-hidden mt-1.5">
+          <div id="nv-meter" class="h-full bg-teal rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-left text-ink-soft mt-4 font-mono text-xs max-w-5xl mx-auto px-5"><span class="text-ink font-semibold">Fig. 1</span> — every clue × its weight, added up. <span class="text-coral-deep font-semibold">But what if the switch needs a push?</span></p>
+  </div>
+</section>
+
+<script>
+  import { pop, tick } from '../scripts/sound';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const sliders = {
+    ears: $('nv-ears') as HTMLInputElement,
+    whiskers: $('nv-whiskers') as HTMLInputElement,
+    purr: $('nv-purr') as HTMLInputElement,
+    bias: $('nv-bias') as HTMLInputElement,
+  };
+  const weights = { ears: 0.6, whiskers: 1.0, purr: 1.4 };
+  const pctEl = $('nv-pct'), fillEl = $('nv-fill'), meterEl = $('nv-meter');
+  const verdictEl = $('nv-verdict'), explainEl = $('nv-explain'), lampEl = $('nv-lamp');
+
+  // ---- fan-in wires: drawn from each box to a point on the neuron's edge ----
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const gridEl = $('nv-grid');
+  const wiresSvg = $('nv-wires') as unknown as SVGSVGElement;
+  let wirePaths: SVGPathElement[] = [];
+
+  function drawWires() {
+    wirePaths = [];
+    wiresSvg.innerHTML = '';
+    if (!gridEl || gridEl.clientWidth === 0 || window.innerWidth < 768) return;
+    const box = gridEl.getBoundingClientRect();
+    const W = gridEl.clientWidth, H = gridEl.clientHeight;
+    wiresSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const neuron = $('nv-fire').getBoundingClientRect();
+    const cx = neuron.left - box.left + neuron.width / 2;
+    const cy = neuron.top - box.top + neuron.height / 2;
+    const r = neuron.width / 2 - 1;
+    // Endpoint on the circle's left edge at a chosen height: slightly blended toward
+    // the centre for the outer clues (diagonals), level for the middle clue (straight).
+    const circlePointForY = (targetY: number): readonly [number, number] => {
+      const dy = Math.max(-r * 0.92, Math.min(r * 0.92, targetY - cy));
+      const dx = -Math.sqrt(Math.max(0, r * r - dy * dy));
+      return [cx + dx, cy + dy] as const;
+    };
+
+    const mkWire = (x1: number, y1: number, x2: number, y2: number, w: number, stroke: string, opacity: number, dash = '') => {
+      const p = document.createElementNS(SVGNS, 'path');
+      p.setAttribute('d', `M ${x1} ${y1} L ${x2} ${y2}`);
+      p.setAttribute('stroke', stroke);
+      p.setAttribute('stroke-width', String(w));
+      p.setAttribute('stroke-opacity', String(opacity));
+      p.setAttribute('stroke-linecap', 'round');
+      p.setAttribute('fill', 'none');
+      if (dash) p.setAttribute('stroke-dasharray', dash);
+      wiresSvg.appendChild(p);
+      wirePaths.push(p);
+    };
+
+    const widths = [2.5, 4, 6.5];      // ears · whiskers · purring, by weight
+    const opacities = [0.3, 0.45, 0.6];
+    const blends = [0.45, 0, 0.45];     // middle clue blends 0 → perfectly straight horizontal wire
+    (document.querySelectorAll('.nv-row') as NodeListOf<HTMLElement>).forEach((row, i) => {
+      const rr = row.getBoundingClientRect();
+      const sy = rr.top - box.top + rr.height / 2;
+      const [ex, ey] = circlePointForY(sy + (cy - sy) * blends[i]);
+      mkWire(rr.right - box.left, sy, ex, ey, widths[i], '#21261f', opacities[i]);
+    });
+    // bias: a dotted coral diagonal, visually distinct from the clue wires
+    const biasRow = $('nv-bias-row').getBoundingClientRect();
+    const by = biasRow.top - box.top + biasRow.height / 2;
+    const [bx, byEnd] = circlePointForY(by + (cy - by) * 0.62);
+    mkWire(biasRow.right - box.left, by, bx, byEnd, 3, '#f06444', 0.85, '0.1 7');
+  }
+
+  function sendPulse(path: SVGPathElement | undefined, delay: number) {
+    if (!path) return;
+    setTimeout(() => {
+      const len = path.getTotalLength();
+      const c = document.createElementNS(SVGNS, 'circle');
+      c.setAttribute('r', '6');
+      c.setAttribute('fill', '#f06444');
+      c.setAttribute('stroke', '#21261f');
+      wiresSvg.appendChild(c);
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const p = Math.min(1, (t - t0) / 480);
+        const pt = path.getPointAtLength(p * len);
+        c.setAttribute('cx', String(pt.x));
+        c.setAttribute('cy', String(pt.y));
+        if (p < 1) requestAnimationFrame(step);
+        else c.remove();
+      };
+      requestAnimationFrame(step);
+    }, delay);
+  }
+
+  new ResizeObserver(() => drawWires()).observe(gridEl);
+  addEventListener('resize', drawWires);
+  addEventListener('load', drawWires);
+
+  function paintRange(r: HTMLInputElement) {
+    const min = Number(r.min), max = Number(r.max), v = Number(r.value);
+    r.style.setProperty('--fill', `${((v - min) / (max - min)) * 100}%`);
+  }
+  function compute() {
+    const raw =
+      Number(sliders.ears.value) * weights.ears +
+      Number(sliders.whiskers.value) * weights.whiskers +
+      Number(sliders.purr.value) * weights.purr +
+      Number(sliders.bias.value) * 3;
+    const pct = Math.max(0, Math.min(100, Math.round((raw / 30) * 100)));
+    return pct;
+  }
+  function paint() {
+    Object.values(sliders).forEach(paintRange);
+    $('nv-bias-val').textContent = sliders.bias.value;
+    const pct = compute();
+    pctEl.textContent = `${pct}%`;
+    fillEl.style.height = `${pct}%`;
+    meterEl.style.width = `${pct}%`;
+    const cat = pct >= 55;
+    verdictEl.textContent = pct === 0 ? 'No clues at all' : cat ? '“Cat.”' : 'Probably not a cat';
+    explainEl.textContent =
+      pct === 0 ? 'Slide the clues and fire. Loud clues count more than quiet ones.' :
+      cat ? 'The weighted vote crossed the line — the neuron fires: CAT.' :
+      'Still short of the line. More, or louder, clues needed.';
+    lampEl.style.background = cat ? '#f7e3ae' : '';
+    lampEl.style.boxShadow = cat ? '0 0 0 6px rgba(232,169,61,0.25)' : '';
+    return pct;
+  }
+  Object.values(sliders).forEach((r) => r.addEventListener('input', () => { paint(); tick(); }));
+
+  const presets: Record<string, [number, number, number, number]> = {
+    cat: [10, 10, 10, 0],
+    not: [1, 0, 0, 0],
+    mystery: [5, 8, 2, 0],
+  };
+  document.querySelectorAll('[data-nv-preset]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const [e, w, p, bi] = presets[(b as HTMLElement).dataset.nvPreset!];
+      sliders.ears.value = String(e); sliders.whiskers.value = String(w);
+      sliders.purr.value = String(p); sliders.bias.value = String(bi);
+      paint();
+    });
+  });
+
+  let firing = false;
+  function fire() {
+    if (firing) return;
+    firing = true;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pct = compute();
+    drawWires();
+    const rows = document.querySelectorAll('.nv-row');
+    rows.forEach((row, i) => {
+      setTimeout(() => {
+        row.classList.add('ring-2', 'ring-coral');
+        if (!reduced) sendPulse(wirePaths[i], 0);
+      }, i * 160);
+      setTimeout(() => row.classList.remove('ring-2', 'ring-coral'), i * 160 + 500);
+    });
+    // bias pulse travels the dotted wire last
+    const biasRow = $('nv-bias-row');
+    setTimeout(() => {
+      biasRow.classList.add('ring-2', 'ring-coral');
+      if (!reduced) sendPulse(wirePaths[3], 0);
+    }, rows.length * 160);
+    setTimeout(() => biasRow.classList.remove('ring-2', 'ring-coral'), rows.length * 160 + 500);
+    setTimeout(() => {
+      pop(pct / 100);
+      const neuron = $('nv-fire');
+      neuron.style.transform = 'scale(0.94)';
+      setTimeout(() => (neuron.style.transform = ''), 160);
+      setTimeout(() => { firing = false; }, 300);
+    }, reduced ? 0 : 500);
+  }
+  $('nv-fire').addEventListener('click', fire);
+  $('nv-fire2').addEventListener('click', fire);
+  paint();
+  requestAnimationFrame(drawWires);
+</script>

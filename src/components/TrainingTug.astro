@@ -1,0 +1,215 @@
+---
+---
+<section id="training" class="scroll-mt-24">
+  <div class="mx-auto max-w-3xl px-5">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase text-teal-deep font-semibold">Chapter 3 · Learning from mistakes</p>
+    <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-3">How does a mistake teach?</h2>
+    <p class="text-ink-soft text-lg mt-4 max-w-xl">The net guesses, notices it’s wrong, and gets a <strong class="text-ink">tug</strong> — a pull that flows backward and nudges every dial a little. Repeat thousands of times and wrong turns into right.</p>
+  </div>
+
+  <div class="mx-auto max-w-3xl px-5 mt-10">
+    <div class="rounded-2xl border border-line bg-white/60 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-7">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <p class="font-mono text-xs uppercase tracking-widest text-ink-soft w-full sm:w-auto">Place your bet first:</p>
+        <button id="tug-bet-learn" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">It’ll figure it out</button>
+        <button id="tug-bet-stuck" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">It’ll stay stuck</button>
+        <span id="tug-bet-note" class="font-mono text-xs text-ink-soft"></span>
+      </div>
+
+      <div class="dotgrid rounded-2xl border border-line/70 bg-paper/60">
+        <svg id="tug-svg" viewBox="0 0 560 300" class="w-full h-auto block" role="img" aria-label="Dots being sorted by a learning boundary line">
+          <defs><clipPath id="tug-clip"><rect x="30" y="12" width="500" height="260" rx="8" /></clipPath></defs>
+          <g clip-path="url(#tug-clip)">
+            <line id="tug-line" x1="480" y1="272" x2="280" y2="12" stroke="#1c2321" stroke-width="3.5" stroke-linecap="round" />
+            <g id="tug-dots"></g>
+          </g>
+          <line x1="30" y1="272" x2="530" y2="272" stroke="#1c2321" stroke-width="1.5" opacity="0.35" />
+          <text x="392" y="34" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5b6660">the boundary</text>
+        </svg>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
+        <div class="flex items-center gap-2">
+          <span id="tug-phase-f" class="font-mono text-xs font-semibold rounded-full border px-2.5 py-1 transition-colors border-line text-ink-soft">→ forward: guess</span>
+          <span id="tug-phase-b" class="font-mono text-xs font-semibold rounded-full border px-2.5 py-1 transition-colors border-line text-ink-soft">← tug: “wrong way!”</span>
+          <span id="tug-phase-n" class="font-mono text-xs font-semibold rounded-full border px-2.5 py-1 transition-colors border-line text-ink-soft">↻ nudge the dials</span>
+        </div>
+        <div class="flex items-center gap-2 ml-auto">
+          <span class="text-sm text-ink-soft">dials:</span>
+          <span id="tug-dial1" class="inline-block w-7 h-7 rounded-full border border-ink bg-white relative" aria-hidden="true"><span class="absolute left-1/2 top-[2px] w-[3px] h-[9px] bg-coral rounded"></span></span>
+          <span id="tug-dial2" class="inline-block w-7 h-7 rounded-full border border-ink bg-white relative" aria-hidden="true"><span class="absolute left-1/2 top-[2px] w-[3px] h-[9px] bg-teal rounded"></span></span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-end gap-4 mt-5">
+        <button id="tug-play" type="button" class="btn-press rounded-full bg-ink text-paper font-bold px-6 py-3 shadow-none">▶ Run training</button>
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-ink-soft">mistakes</p>
+          <p class="font-mono font-semibold text-3xl leading-none"><span id="tug-mistakes">–</span><span class="text-ink-soft text-lg"> / 16</span></p>
+        </div>
+        <div class="flex items-end gap-1 h-10 ml-1" id="tug-bars" aria-hidden="true"></div>
+        <p id="tug-sentence" class="text-sm text-ink-soft flex-1 min-w-[200px]">No reprogramming — just tugs, nudges, and repetition.</p>
+      </div>
+    </div>
+    <p class="text-left text-ink-soft mt-4 font-mono text-xs"><span class="text-ink font-semibold">Fig. 3</span> — forward guess → tug flows backward → dials nudge. That backward tug is <span class="text-coral-deep font-semibold">backpropagation</span>.</p>
+  </div>
+</section>
+
+<script>
+  import { chime, pop, tick } from '../scripts/sound';
+
+  // clusters: teal low-left (label 0), coral high-right (label 1)
+  const TEAL: [number, number][] = [[1.8,2.2],[2.6,1.6],[3.1,2.9],[2.2,3.4],[3.6,2.1],[1.5,3.1],[2.9,3.9],[3.9,3.2]];
+  const CORAL: [number, number][] = [[6.2,6.8],[7.1,7.6],[6.8,5.9],[7.8,6.9],[6.4,7.9],[8.1,7.8],[7.4,5.8],[5.9,7.2]];
+  const px = (x: number) => 30 + (x / 10) * 500;
+  const py = (y: number) => 272 - (y / 10) * 260;
+
+  const dotsG = document.getElementById('tug-dots')!;
+  const lineEl = document.getElementById('tug-line')!;
+  const mistakesEl = document.getElementById('tug-mistakes')!;
+  const sentenceEl = document.getElementById('tug-sentence')!;
+  const playBtn = document.getElementById('tug-play') as HTMLButtonElement;
+  const barsEl = document.getElementById('tug-bars')!;
+
+  // parameter journey: boundary  x + k*y = c  (side >0 => coral)
+  // verified trajectory: mistakes 8,8,8,8,7,7,6,5,5,4,4,3,2,1,0
+  const START = { k: 0.1, c: 10.0 };
+  const END = { k: 1.0, c: 12.5 };
+  let k = START.k, c = START.c;
+  let bet: 'learn' | 'stuck' | null = null;
+  let step = 0;
+  const STEPS = 14;
+  let timer: ReturnType<typeof setInterval> | null = null;
+
+  const isMistake = (x: number, y: number, label: number) => {
+    const side = x + k * y - c;
+    return label === 1 ? side <= 0 : side > 0;
+  };
+
+  function render(highlightIdx = -1) {
+    dotsG.innerHTML = '';
+    let mistakes = 0;
+    let idx = 0;
+    const draw = (pts: [number, number][], label: number, fill: string) => {
+      for (const [x, y] of pts) {
+        const bad = isMistake(x, y, label);
+        if (bad) mistakes++;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        if (idx === highlightIdx) {
+          const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          ring.setAttribute('cx', String(px(x))); ring.setAttribute('cy', String(py(y)));
+          ring.setAttribute('r', '16'); ring.setAttribute('fill', 'none');
+          ring.setAttribute('stroke', '#FF6B4A'); ring.setAttribute('stroke-width', '3');
+          ring.setAttribute('stroke-dasharray', '4 3');
+          g.appendChild(ring);
+        }
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', String(px(x))); dot.setAttribute('cy', String(py(y)));
+        dot.setAttribute('r', '8'); dot.setAttribute('fill', fill);
+        dot.setAttribute('stroke', '#1c2321'); dot.setAttribute('stroke-width', bad ? '3' : '1.5');
+        g.appendChild(dot);
+        dotsG.appendChild(g);
+        idx++;
+      }
+    };
+    draw(TEAL, 0, '#0E8388');
+    draw(CORAL, 1, '#FF6B4A');
+
+    // boundary line through (c,0) and (c-10k,10)
+    lineEl.setAttribute('x1', String(px(c))); lineEl.setAttribute('y1', String(py(0)));
+    lineEl.setAttribute('x2', String(px(c - 10 * k))); lineEl.setAttribute('y2', String(py(10)));
+
+    mistakesEl.textContent = String(mistakes);
+    // dials rotate with parameters
+    (document.getElementById('tug-dial1') as HTMLElement).style.transform = `rotate(${Math.round(k * 130)}deg)`;
+    (document.getElementById('tug-dial2') as HTMLElement).style.transform = `rotate(${Math.round((c - 9) * 40)}deg)`;
+    return mistakes;
+  }
+
+  function setPhases(active: 'f' | 'b' | 'n' | null) {
+    const map = { f: 'tug-phase-f', b: 'tug-phase-b', n: 'tug-phase-n' } as const;
+    (Object.keys(map) as (keyof typeof map)[]).forEach((key) => {
+      const el = document.getElementById(map[key])!;
+      const on = key === active;
+      el.classList.toggle('bg-coral', key === 'b' && on);
+      el.classList.toggle('bg-teal', key === 'f' && on);
+      el.classList.toggle('bg-amber', key === 'n' && on);
+      el.classList.toggle('text-white', on);
+      el.classList.toggle('border-ink', on);
+    });
+  }
+
+  function paintBars(mistakes: number) {
+    barsEl.innerHTML = '';
+    for (let i = 0; i < 16; i++) {
+      const bar = document.createElement('span');
+      bar.className = 'w-2 rounded-t transition-all duration-300 ' + (i < mistakes ? 'bg-coral' : 'bg-teal/25');
+      bar.style.height = `${6 + i * 1.8}px`;
+      barsEl.appendChild(bar);
+    }
+  }
+
+  function firstMistakeIdx(): number {
+    let idx = 0;
+    for (const [x, y] of TEAL) { if (isMistake(x, y, 0)) return idx; idx++; }
+    for (const [x, y] of CORAL) { if (isMistake(x, y, 1)) return idx; idx++; }
+    return -1;
+  }
+
+  function doStep() {
+    const t = step / STEPS;
+    k = START.k + (END.k - START.k) * t;
+    c = START.c + (END.c - START.c) * t;
+    const hi = firstMistakeIdx();
+    const mistakes = render(hi);
+    paintBars(mistakes);
+    pop(1 - mistakes / 16);
+    // phase sequence: forward -> tug -> nudge
+    setPhases('f');
+    setTimeout(() => setPhases('b'), 220);
+    setTimeout(() => setPhases('n'), 440);
+    setTimeout(() => setPhases(null), 660);
+    step++;
+    if (step > STEPS) {
+      finish();
+    } else {
+      sentenceEl.textContent = mistakes === 0 ? 'Zero mistakes — look at that boundary!' : `Round ${step} of ${STEPS}: tugged, nudged, ${mistakes} mistake${mistakes === 1 ? '' : 's'} left…`;
+    }
+  }
+
+  function finish() {
+    if (timer) { clearInterval(timer); timer = null; }
+    playBtn.textContent = '↺ Run it again';
+    playBtn.disabled = false;
+    const mistakes = render();
+    paintBars(mistakes);
+    setPhases(null);
+    chime();
+    const note = document.getElementById('tug-bet-note')!;
+    if (bet === 'learn') { sentenceEl.textContent = 'You bet it would learn — and every tug made it smarter. Zero mistakes!'; note.textContent = 'bet: learner ✓'; }
+    else if (bet === 'stuck') { sentenceEl.textContent = 'It learned anyway. Nobody reprogrammed it — mistakes did the teaching.'; note.textContent = 'bet: stuck ✗ (good surprise!)'; }
+    else sentenceEl.textContent = 'Zero mistakes. Nobody reprogrammed it — tugs did the teaching.';
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (timer) return;
+    step = 0; k = START.k; c = START.c;
+    playBtn.disabled = true; playBtn.textContent = 'Training…';
+    sentenceEl.textContent = 'Forward guess, tug backward, nudge… watch the dials.';
+    render(); tick();
+    timer = setInterval(doStep, 980);
+  });
+
+  const betNote = document.getElementById('tug-bet-note')!;
+  const chooseBet = (v: 'learn' | 'stuck', btnId: string) => {
+    bet = v; tick();
+    ['tug-bet-learn', 'tug-bet-stuck'].forEach((id) => document.getElementById(id)!.classList.remove('ring-2', 'ring-ink'));
+    document.getElementById(btnId)!.classList.add('ring-2', 'ring-ink');
+    betNote.textContent = v === 'learn' ? 'bet placed: it’ll learn it' : 'bet placed: it’ll stay stuck';
+  };
+  document.getElementById('tug-bet-learn')!.addEventListener('click', () => chooseBet('learn', 'tug-bet-learn'));
+  document.getElementById('tug-bet-stuck')!.addEventListener('click', () => chooseBet('stuck', 'tug-bet-stuck'));
+
+  paintBars(render());
+  sentenceEl.textContent = 'No reprogramming — just tugs, nudges, and repetition. Press play.';
+</script>

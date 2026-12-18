@@ -1,0 +1,418 @@
+---
+---
+<section id="build" class="scroll-mt-24">
+  <div class="mx-auto max-w-3xl px-5">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase text-teal-deep font-semibold">Chapter 5 · Your turn</p>
+    <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-3">Now build one. Break it. Fix it.</h2>
+    <p class="text-ink-soft text-lg mt-4 max-w-xl">This is a real tiny neural network running in your browser — same parts you just met: weighted clues, hidden neurons, learning from mistakes. <strong class="text-ink">Teach it shapes. Then try to trick it.</strong></p>
+  </div>
+
+  <div class="mx-auto max-w-5xl px-5 mt-10">
+    <div class="rounded-2xl border border-line bg-white/60 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-8">
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- drawing pad -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div class="inline-flex rounded-full border border-line bg-paper p-1" role="tablist" aria-label="Pad mode">
+              <button id="dc-mode-test" type="button" class="btn-press rounded-full px-4 py-1.5 text-sm font-bold">Test it</button>
+              <button id="dc-mode-teach" type="button" class="btn-press rounded-full px-4 py-1.5 text-sm font-bold bg-ink text-paper">Teach it</button>
+            </div>
+            <button id="dc-clear" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Clear pad</button>
+          </div>
+
+          <div class="dotgrid rounded-2xl border border-line bg-white max-w-[340px] mx-auto">
+            <canvas id="dc-pad" width="320" height="320" class="w-full aspect-square block touch-none cursor-crosshair rounded-2xl" aria-label="Drawing pad. Draw a circle, triangle, or square with your mouse or finger."></canvas>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 mt-3 text-sm">
+            <span class="text-ink-soft font-mono text-xs">can’t draw? stamp a test:</span>
+            <button data-dc-stamp="0" type="button" class="btn-press rounded-full border border-line bg-white w-9 h-9 font-bold shadow-none" aria-label="Stamp a circle">○</button>
+            <button data-dc-stamp="1" type="button" class="btn-press rounded-full border border-line bg-white w-9 h-9 font-bold shadow-none" aria-label="Stamp a triangle">△</button>
+            <button data-dc-stamp="2" type="button" class="btn-press rounded-full border border-line bg-white w-9 h-9 font-bold shadow-none" aria-label="Stamp a square">□</button>
+          </div>
+          <p id="dc-pad-hint" class="text-center text-sm text-ink-soft mt-3">Teach mode: draw a shape, then tap its name below. Your drawings count triple.</p>
+        </div>
+
+        <!-- controls + prediction -->
+        <div class="space-y-5">
+          <div id="dc-teach-row" class="rounded-2xl border border-line bg-paper/70 p-4">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-ink-soft mb-2.5">This drawing is a…</p>
+            <div class="flex gap-2">
+              <button data-dc-teach="0" type="button" class="btn-press flex-1 rounded-full bg-coral/15 border border-coral/50 font-bold py-2.5 disabled:opacity-40" disabled>○ Circle</button>
+              <button data-dc-teach="1" type="button" class="btn-press flex-1 rounded-full bg-teal/10 border border-teal/50 font-bold py-2.5 disabled:opacity-40" disabled>△ Triangle</button>
+              <button data-dc-teach="2" type="button" class="btn-press flex-1 rounded-full bg-amber/15 border border-amber/60 font-bold py-2.5 disabled:opacity-40" disabled>□ Square</button>
+            </div>
+            <p class="text-xs text-ink-soft mt-3 font-mono">you’ve taught: <span id="dc-counts" class="text-ink font-semibold">○ 0 · △ 0 · □ 0</span> <span class="text-ink-soft">(plus starter examples)</span></p>
+          </div>
+
+          <div class="rounded-2xl border border-line bg-paper/70 p-4">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-ink-soft">What it thinks</p>
+            <p id="dc-verdict" class="font-display font-bold text-2xl mt-1">Train me first</p>
+            <div class="space-y-2 mt-3" aria-live="polite">
+              <div class="flex items-center gap-2 text-sm"><span class="w-20 font-semibold">○ Circle</span><div class="flex-1 h-2.5 rounded-full bg-paper-deep border border-line overflow-hidden"><div id="dc-bar0" class="h-full bg-coral rounded-full transition-all duration-200" style="width:0%"></div></div><span id="dc-pct0" class="font-mono text-xs w-10 text-right">–</span></div>
+              <div class="flex items-center gap-2 text-sm"><span class="w-20 font-semibold">△ Triangle</span><div class="flex-1 h-2.5 rounded-full bg-paper-deep border border-line overflow-hidden"><div id="dc-bar1" class="h-full bg-teal rounded-full transition-all duration-200" style="width:0%"></div></div><span id="dc-pct1" class="font-mono text-xs w-10 text-right">–</span></div>
+              <div class="flex items-center gap-2 text-sm"><span class="w-20 font-semibold">□ Square</span><div class="flex-1 h-2.5 rounded-full bg-paper-deep border border-line overflow-hidden"><div id="dc-bar2" class="h-full bg-amber rounded-full transition-all duration-200" style="width:0%"></div></div><span id="dc-pct2" class="font-mono text-xs w-10 text-right">–</span></div>
+            </div>
+          </div>
+
+          <button id="dc-train" type="button" class="btn-press w-full rounded-full bg-coral text-white font-bold text-lg py-3.5 shadow-none">Train my network</button>
+          <div>
+            <div class="flex justify-between font-mono text-[11px] uppercase tracking-widest text-ink-soft"><span>training rounds</span><span id="dc-train-status">not trained yet</span></div>
+            <div class="h-3 rounded-full bg-paper-deep border border-line overflow-hidden mt-1.5"><div id="dc-train-bar" class="h-full bg-teal rounded-full transition-all duration-200" style="width:0%"></div></div>
+          </div>
+
+          <div class="rounded-2xl border border-line p-4">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-ink-soft mb-2">Try to break it</p>
+            <div class="flex flex-wrap gap-2">
+              <button data-dc-dare="Draw the messiest triangle you can — one shaky side is fine." type="button" class="btn-press rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold shadow-none">Messy triangle</button>
+              <button data-dc-dare="Draw a tiny circle in the corner. Size shouldn’t matter… should it?" type="button" class="btn-press rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold shadow-none">Tiny corner circle</button>
+              <button data-dc-dare="Draw a square balanced on one corner. Is that still a square to the net?" type="button" class="btn-press rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold shadow-none">Diamond “square”</button>
+            </div>
+            <p id="dc-dare-msg" class="text-sm text-ink-soft mt-2.5">When it fails, teach it that exact drawing — that’s how real nets improve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- model card -->
+    <div class="mt-6 rounded-2xl border border-ink bg-ink text-paper p-6 md:p-8 shadow-none relative overflow-hidden">
+      <div class="flex flex-wrap items-start gap-4">
+        <div class="flex-1 min-w-[240px]">
+          <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-paper/60">Certificate · handmade by you</p>
+          <div class="flex items-center gap-2 mt-1.5">
+            <span class="font-display font-bold text-2xl md:text-3xl" id="dc-net-name-display">Shape Whisperer</span>
+            <label class="sr-only" for="dc-net-name">Name your network</label>
+            <input id="dc-net-name" type="text" value="Shape Whisperer" maxlength="24" class="bg-transparent border-b border-paper/40 font-mono text-xs py-1 w-36 outline-none focus:border-coral" aria-label="Name your network" />
+          </div>
+          <p class="font-mono text-xs text-paper/70 mt-2">16×16 pixel eyes → 20 hidden neurons → 3 guesses</p>
+          <p class="text-paper/80 text-sm mt-4 max-w-md">Dials nudged by mistakes on the starter pack and your own drawings (yours count triple) — just like Chapter 3, only thousands of tiny tugs.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center font-mono">
+          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-mine" class="text-xl font-semibold">0</p><p class="text-[10px] uppercase tracking-widest text-paper/60 mt-0.5">you taught</p></div>
+          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-starter" class="text-xl font-semibold">24</p><p class="text-[10px] uppercase tracking-widest text-paper/60 mt-0.5">starter pack</p></div>
+          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-mistakes" class="text-xl font-semibold">–</p><p class="text-[10px] uppercase tracking-widest text-paper/60 mt-0.5">mistakes</p></div>
+          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-acc" class="text-xl font-semibold">–</p><p id="dc-acc-label" class="text-[10px] uppercase tracking-widest text-paper/60 mt-0.5">your drawings</p></div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 mt-5">
+        <div id="dc-gallery" class="flex gap-2 flex-wrap items-center">
+          <span id="dc-gallery-empty" class="font-mono text-xs text-paper/50">your taught drawings will appear here…</span>
+        </div>
+        <span id="dc-stamp" class="hidden ml-auto items-center gap-1.5 font-mono text-xs font-semibold border border-teal/60 bg-teal/20 text-teal-100 rounded-full px-3 py-1.5">
+          <svg class="check-draw w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L10 18 L20 6" stroke="#7dd3d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          trained by you
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { TinyNet } from '../scripts/mlp';
+  import { chime, pop, tick } from '../scripts/sound';
+
+  const GRID = 16;
+  const LABELS = ['Circle', 'Triangle', 'Square'];
+  const SYMBOLS = ['○', '△', '□'];
+  const $ = (id: string) => document.getElementById(id)!;
+
+  // ---------- seeded rng for reliable starter shapes ----------
+  function mulberry32(seed: number) {
+    let a = seed;
+    return () => {
+      a |= 0; a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = mulberry32(20240607);
+  const jit = (amt: number) => (rng() * 2 - 1) * amt;
+
+  function distToSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number) {
+    const dx = bx - ax, dy = by - ay;
+    const len2 = dx * dx + dy * dy || 1e-6;
+    let t = ((px - ax) * dx + (py - ay) * dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    const x = ax + t * dx, y = ay + t * dy;
+    return Math.hypot(px - x, py - y);
+  }
+
+  function rawShape(kind: number): number[] {
+    const g = new Float32Array(GRID * GRID);
+    const cx = GRID / 2 - 0.5 + jit(1.4), cy = GRID / 2 - 0.5 + jit(1.4);
+    const s = 4.3 + jit(0.7);
+    for (let y = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) {
+      let d = 99;
+      if (kind === 0) {
+        d = Math.abs(Math.hypot(x - cx, y - cy) - s);
+      } else if (kind === 2) {
+        d = Math.abs(Math.max(Math.abs(x - cx), Math.abs(y - cy)) - s);
+      } else {
+        const v = [[cx, cy - s], [cx - s, cy + s * 0.85], [cx + s, cy + s * 0.85]];
+        d = Math.min(
+          distToSegment(x, y, v[0][0], v[0][1], v[1][0], v[1][1]),
+          distToSegment(x, y, v[1][0], v[1][1], v[2][0], v[2][1]),
+          distToSegment(x, y, v[2][0], v[2][1], v[0][0], v[0][1]),
+        );
+      }
+      g[y * GRID + x] = Math.max(0, 1 - d / 1.1);
+    }
+    return Array.from(g);
+  }
+
+  /** Center + rescale whatever was drawn into a 12x12 patch inside the 16x16 grid. */
+  function normalize(grid: number[]): number[] {
+    let minX = GRID, maxX = -1, minY = GRID, maxY = -1;
+    for (let y = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) {
+      if (grid[y * GRID + x] > 0.15) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+    }
+    const out = new Array(GRID * GRID).fill(0);
+    if (maxX < 0) return out;
+    const w = maxX - minX + 1, h = maxY - minY + 1;
+    const scale = 12 / Math.max(w, h);
+    const nw = w * scale, nh = h * scale;
+    const ox = (GRID - nw) / 2, oy = (GRID - nh) / 2;
+    const sample = (sx: number, sy: number) => {
+      const x0 = Math.floor(sx), y0 = Math.floor(sy);
+      const fx = sx - x0, fy = sy - y0;
+      const at = (xx: number, yy: number) => grid[Math.max(0, Math.min(GRID - 1, yy)) * GRID + Math.max(0, Math.min(GRID - 1, xx))];
+      return at(x0, y0) * (1 - fx) * (1 - fy) + at(x0 + 1, y0) * fx * (1 - fy) + at(x0, y0 + 1) * (1 - fx) * fy + at(x0 + 1, y0 + 1) * fx * fy;
+    };
+    for (let y = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) {
+      const sx = minX + (x - ox + 0.5) / scale - 0.5;
+      const sy = minY + (y - oy + 0.5) / scale - 0.5;
+      if (sx >= minX - 1 && sx <= maxX + 1 && sy >= minY - 1 && sy <= maxY + 1) {
+        out[y * GRID + x] = sample(sx, sy);
+      }
+    }
+    return out;
+  }
+
+  interface Example { x: number[]; y: number; thumb?: string }
+  const starter: Example[] = [];
+  for (let kind = 0; kind < 3; kind++)
+    for (let i = 0; i < 8; i++) starter.push({ x: normalize(rawShape(kind)), y: kind });
+
+  const userExamples: Example[] = [];
+  let net: TinyNet | null = null;
+  let trained = false;
+  let mode: 'teach' | 'test' = 'teach';
+
+  // ---------- pad ----------
+  const pad = $('dc-pad') as HTMLCanvasElement;
+  const ctx = pad.getContext('2d')!;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  let drawing = false, hasInk = false, lastX = 0, lastY = 0;
+
+  function padPos(e: PointerEvent) {
+    const r = pad.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * pad.width, y: ((e.clientY - r.top) / r.height) * pad.height };
+  }
+  function extract(): number[] {
+    const small = document.createElement('canvas');
+    small.width = GRID; small.height = GRID;
+    const sctx = small.getContext('2d')!;
+    sctx.drawImage(pad, 0, 0, GRID, GRID);
+    const data = sctx.getImageData(0, 0, GRID, GRID).data;
+    const grid: number[] = [];
+    for (let i = 0; i < GRID * GRID; i++) grid.push(data[i * 4 + 3] / 255);
+    return normalize(grid);
+  }
+  const inkAmount = (g: number[]) => g.reduce((a, b) => a + b, 0);
+
+  function refreshTeach(rowHasInk: boolean) {
+    document.querySelectorAll('[data-dc-teach]').forEach((b) => {
+      (b as HTMLButtonElement).disabled = mode !== 'teach' || !rowHasInk;
+    });
+  }
+  function clearPad() {
+    ctx.clearRect(0, 0, pad.width, pad.height);
+    hasInk = false;
+    refreshTeach(false);
+    if (mode === 'test') { paintPrediction(null); }
+  }
+  function paintPrediction(probs: number[] | null) {
+    for (let k = 0; k < 3; k++) {
+      ($('dc-bar' + k) as HTMLElement).style.width = probs ? `${Math.round(probs[k] * 100)}%` : '0%';
+      $('dc-pct' + k).textContent = probs ? `${Math.round(probs[k] * 100)}%` : '–';
+    }
+  }
+  function predictNow() {
+    if (!trained || !net) return;
+    const feats = extract();
+    if (inkAmount(feats) < 1.5) { paintPrediction(null); return; }
+    const probs = net.predict(feats);
+    paintPrediction(probs);
+    const top = probs.indexOf(Math.max(...probs));
+    $('dc-verdict').textContent = `${SYMBOLS[top]} “${LABELS[top]}”?`;
+  }
+
+  pad.addEventListener('pointerdown', (e) => {
+    drawing = true;
+    const p = padPos(e);
+    lastX = p.x; lastY = p.y;
+    ctx.strokeStyle = '#1c2321'; ctx.lineWidth = 15;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.1, p.y + 0.1); ctx.stroke();
+    pad.setPointerCapture(e.pointerId);
+  });
+  pad.addEventListener('pointermove', (e) => {
+    if (!drawing) return;
+    const p = padPos(e);
+    ctx.strokeStyle = '#1c2321'; ctx.lineWidth = 15;
+    ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke();
+    lastX = p.x; lastY = p.y;
+    hasInk = true;
+    refreshTeach(true);
+    if (mode === 'test') predictNow();
+  });
+  const stopDraw = () => { if (drawing) { drawing = false; tick(); if (mode === 'test') predictNow(); } };
+  pad.addEventListener('pointerup', stopDraw);
+  pad.addEventListener('pointercancel', stopDraw);
+  $('dc-clear').addEventListener('click', () => { clearPad(); tick(); });
+
+  // stamp a clean test shape onto the pad
+  document.querySelectorAll('[data-dc-stamp]').forEach((b) => {
+    b.addEventListener('click', () => {
+      clearPad();
+      const kind = Number((b as HTMLElement).dataset.dcStamp);
+      ctx.strokeStyle = '#1c2321'; ctx.lineWidth = 15;
+      ctx.beginPath();
+      if (kind === 0) ctx.arc(160, 160, 92, 0, Math.PI * 2);
+      else if (kind === 1) { ctx.moveTo(160, 62); ctx.lineTo(248, 232); ctx.lineTo(72, 232); ctx.closePath(); }
+      else ctx.rect(66, 66, 188, 188);
+      ctx.stroke();
+      hasInk = true;
+      refreshTeach(true);
+      pop(0.6);
+      if (mode === 'test') predictNow();
+      else $('dc-pad-hint').textContent = 'That’s a fine specimen — teach its name, or switch to Test and train first.';
+    });
+  });
+
+  // ---------- modes ----------
+  function setMode(m: 'teach' | 'test') {
+    mode = m;
+    const on = ['bg-ink', 'text-paper'];
+    const t = $('dc-mode-test'), te = $('dc-mode-teach');
+    t.classList.toggle('bg-ink', m === 'test'); t.classList.toggle('text-paper', m === 'test');
+    te.classList.toggle('bg-ink', m === 'teach'); te.classList.toggle('text-paper', m === 'teach');
+    void on;
+    $('dc-teach-row').style.opacity = m === 'teach' ? '1' : '0.45';
+    $('dc-pad-hint').textContent = m === 'teach'
+      ? 'Teach mode: draw a shape, then tap its name below. Your drawings count triple.'
+      : 'Test mode: draw anything. Watch the bars — can you fool it?';
+    refreshTeach(hasInk);
+    if (m === 'test') predictNow();
+    tick();
+  }
+  $('dc-mode-test').addEventListener('click', () => setMode('test'));
+  $('dc-mode-teach').addEventListener('click', () => setMode('teach'));
+
+  // ---------- teaching ----------
+  function userCountsByClass() {
+    const c = [0, 0, 0];
+    userExamples.forEach((e) => c[e.y]++);
+    return c;
+  }
+  /** The stamp is earned honestly: at least 2 of your own drawings per shape, after training. */
+  function maybeStamp(): boolean {
+    if (!trained) return false;
+    if (!userCountsByClass().every((v) => v >= 2)) return false;
+    const stamp = $('dc-stamp');
+    stamp.classList.remove('hidden'); stamp.classList.add('inline-flex');
+    return true;
+  }
+  function paintCounts() {
+    const c = userCountsByClass();
+    $('dc-counts').textContent = `○ ${c[0]} · △ ${c[1]} · □ ${c[2]}`;
+    $('dc-stat-mine').textContent = String(userExamples.length);
+    $('dc-stat-starter').textContent = String(starter.length);
+    maybeStamp();
+  }
+  document.querySelectorAll('[data-dc-teach]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const label = Number((b as HTMLElement).dataset.dcTeach);
+      const feats = extract();
+      if (inkAmount(feats) < 1.5) return;
+      const thumb = pad.toDataURL('image/png');
+      userExamples.push({ x: feats, y: label, thumb });
+      // gallery thumbnail
+      $('dc-gallery-empty')?.remove();
+      const img = document.createElement('img');
+      img.src = thumb; img.alt = `Your ${LABELS[label]} drawing`;
+      img.className = 'w-12 h-12 rounded-lg border border-paper/30 bg-white object-contain p-0.5';
+      $('dc-gallery').prepend(img);
+      paintCounts();
+      pop(0.5 + label * 0.15);
+      clearPad();
+      if (trained) {
+        $('dc-train-status').textContent = 'new example — retrain to learn it';
+        $('dc-verdict').textContent = 'New lesson received… retrain me!';
+        $('dc-stat-acc').textContent = '–';
+      } else {
+        $('dc-pad-hint').textContent = `Lesson ${userExamples.length} saved. Add a few more, or hit Train.`;
+      }
+    });
+  });
+
+  // ---------- dares ----------
+  document.querySelectorAll('[data-dc-dare]').forEach((b) => {
+    b.addEventListener('click', () => {
+      $('dc-dare-msg').textContent = (b as HTMLElement).dataset.dcDare!;
+      if (mode !== 'test') setMode('test');
+      tick();
+    });
+  });
+
+  // ---------- net name ----------
+  const nameInput = $('dc-net-name') as HTMLInputElement;
+  nameInput.addEventListener('input', () => {
+    $('dc-net-name-display').textContent = nameInput.value.trim() || 'Unnamed net';
+  });
+
+  // ---------- training ----------
+  const trainBtn = $('dc-train') as HTMLButtonElement;
+  trainBtn.addEventListener('click', async () => {
+    trainBtn.disabled = true;
+    trainBtn.textContent = 'Training…';
+    setMode('test');
+    net = new TinyNet(GRID * GRID, 20, 3);
+    const data: Example[] = [...starter];
+    userExamples.forEach((e) => { data.push(e, e, e); }); // your drawings count triple
+    const EPOCHS = 220;
+    const res = await net.train(data, EPOCHS, 0.3, (epoch, r) => {
+      ($('dc-train-bar') as HTMLElement).style.width = `${Math.round((epoch / EPOCHS) * 100)}%`;
+      $('dc-train-status').textContent = `round ${epoch}/${EPOCHS} · mistakes ${r.mistakes}`;
+      $('dc-stat-mistakes').textContent = String(r.mistakes);
+      $('dc-stat-acc').textContent = `${Math.round(r.accuracy * 100)}%`;
+    });
+    trained = true;
+    trainBtn.disabled = false;
+    trainBtn.textContent = 'Retrain my network';
+    $('dc-train-status').textContent = `trained · ${res.mistakes} mistakes left`;
+    $('dc-stat-mistakes').textContent = String(res.mistakes);
+    // Headline accuracy is measured on YOUR drawings when you have taught some; otherwise overall.
+    if (userExamples.length > 0) {
+      const mine = net.evaluate(userExamples);
+      $('dc-stat-acc').textContent = `${Math.round(mine.accuracy * 100)}%`;
+      $('dc-acc-label').textContent = 'your drawings';
+    } else {
+      $('dc-stat-acc').textContent = `${Math.round(res.accuracy * 100)}%`;
+      $('dc-acc-label').textContent = 'overall';
+    }
+    const earned = maybeStamp();
+    chime();
+    $('dc-verdict').textContent = res.mistakes === 0 ? 'I think I’ve got it!' : `Still ${res.mistakes} mistaken — teach me more?`;
+    $('dc-pad-hint').textContent = earned
+      ? 'Stamp earned. Test mode: draw anything and watch the bars. When I fail, teach me that drawing.'
+      : 'Test mode: draw anything and watch the bars. Teach at least 2 of each shape to earn your stamp.';
+    predictNow();
+  });
+
+  paintCounts();
+  refreshTeach(false);
+</script>
