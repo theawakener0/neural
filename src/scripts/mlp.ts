@@ -66,7 +66,7 @@ export class TinyNet {
     }
   }
 
-  /** Train for `epochs` passes. Calls onProgress each chunk (async-friendly). */
+  // Train for `epochs` passes. Calls onProgress each chunk (async-friendly).
   async train(
     data: { x: number[]; y: number }[],
     epochs: number,

@@ -39,7 +39,7 @@
             <p class="border-t border-line pt-2">A · B = <span id="v-calc" class="text-coral-deep font-semibold">–</span></p>
             <p>angle between them ≈ <span id="v-angle" class="font-semibold">–</span></p>
           </div>
-          <p id="v-verdict" class="text-ink/90 leading-relaxed min-h-[72px]">Drag the coral tip. The thick teal segment is how much of you lies along B — that length *is* the dot product.</p>
+                    <p id="v-verdict" class="text-ink/90 leading-relaxed min-h-[72px]">Drag the coral tip. The thick teal segment is how much of you lies along B, that length *is* the dot product.</p>
           <div class="flex flex-wrap gap-2">
             <button id="v-preset-same" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Same direction</button>
             <button id="v-preset-perp" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Perpendicular · dot = 0</button>
@@ -49,7 +49,7 @@
             <summary class="font-mono text-xs font-semibold cursor-pointer text-teal-deep">Go deeper — why this runs everything</summary>
             <div class="text-sm text-ink-soft mt-3 space-y-2 leading-relaxed">
               <p>A neuron from Chapter 1 computes exactly this: its inputs are one vector, its weights are the other. “Weighted vote” and “matching score” are the same number.</p>
-              <p>Divide the dot product by both lengths and you get <span class="font-mono text-ink">cos θ</span> — pure angle, no magnitude. Search engines and recommendation systems rank by this cosine similarity over millions of dimensions; a “vector” is just a list, so dragging in 2D generalizes unchanged.</p>
+                            <p>Divide the dot product by both lengths and you get <span class="font-mono text-ink">cos θ</span>, pure angle, no magnitude. Search engines and recommendation systems rank by this cosine similarity over millions of dimensions; a “vector” is just a list, so dragging in 2D generalizes unchanged.</p>
             </div>
           </details>
         </div>

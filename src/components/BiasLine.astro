@@ -4,7 +4,7 @@
   <div class="mx-auto max-w-3xl px-5">
     <p class="font-mono text-xs tracking-[0.2em] uppercase text-teal-deep font-semibold">Chapter 2 · The stubborn line</p>
     <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-3">Why won’t this line cooperate?</h2>
-    <p class="text-ink-soft text-lg mt-4 max-w-xl">A neuron’s decision is a line separating two kinds of dots. But this line is <strong class="text-ink">pinned through the origin</strong> — it can tilt, never shift. <strong class="text-ink">Try to sort all 12 dots.</strong></p>
+        <p class="text-ink-soft text-lg mt-4 max-w-xl">A neuron’s decision is a line separating two kinds of dots. But this line is <strong class="text-ink">pinned through the origin</strong>, it can tilt, never shift. <strong class="text-ink">Try to sort all 12 dots.</strong></p>
   </div>
 
   <div class="mx-auto max-w-3xl px-5 mt-10">
@@ -129,12 +129,12 @@
       if (!celebrated) { celebrated = true; chime(); }
     } else if (correct >= 9) {
       celebrated = false;
-      verdictEl.textContent = unlocked ? 'So close — nudge the push a little.' : 'Close… but one stubborn dot on each side. Tilt alone is stuck.';
+          verdictEl.textContent = unlocked ? 'So close, nudge the push a little.' : 'Close… but one stubborn dot on each side. Tilt alone is stuck.';
       sentenceEl.textContent = unlocked ? 'Drag the line itself, or slide the push.' : 'Tilt can only get you so far…';
     } else {
       celebrated = false;
       verdictEl.textContent = 'The pinned line just can’t reach both clusters.';
-      sentenceEl.textContent = unlocked ? 'Drag the line up or down — feel the push.' : 'Tilt can only get you so far…';
+          sentenceEl.textContent = unlocked ? 'Drag the line up or down, feel the push.' : 'Tilt can only get you so far…';
     }
   }
 

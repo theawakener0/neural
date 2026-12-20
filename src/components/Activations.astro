@@ -35,7 +35,7 @@
             <input id="act-x" type="range" min="-6" max="6" step="0.1" value="1.5" class="w-full mt-2" />
           </div>
           <p class="font-mono text-sm">output = <span id="act-out" class="font-semibold text-coral-deep">–</span></p>
-          <p id="act-personality" class="text-ink/90 leading-relaxed min-h-[72px]">Squashes any vote into 0…1 — a confidence dial. Extreme votes saturate near the ends.</p>
+                    <p id="act-personality" class="text-ink/90 leading-relaxed min-h-[72px]">Squashes any vote into 0…1, a confidence dial. Extreme votes saturate near the ends.</p>
           <details class="rounded-2xl border border-line bg-white/60 p-4">
             <summary class="font-mono text-xs font-semibold cursor-pointer text-teal-deep">Go deeper — flat spots and learning</summary>
             <div class="text-sm text-ink-soft mt-3 space-y-2 leading-relaxed">
@@ -56,7 +56,7 @@
             <button id="act-bend-on" type="button" class="btn-press rounded-full bg-ink text-paper px-4 py-2 text-sm font-bold shadow-none">Add the bend</button>
           </div>
           <p class="mt-4 font-mono text-sm">sorted: <span id="act-xor-score" class="font-semibold text-ink">3 / 4</span></p>
-          <p id="act-xor-note" class="text-sm text-ink-soft mt-1">A stack of purely linear layers is still just one line in disguise — depth adds nothing.</p>
+                    <p id="act-xor-note" class="text-sm text-ink-soft mt-1">A stack of purely linear layers is still just one line in disguise, depth adds nothing.</p>
         </div>
         <div class="dotgrid rounded-2xl border border-line/70 bg-paper/60">
           <svg id="xor-svg" viewBox="0 0 430 300" class="w-full h-auto block" role="img" aria-label="XOR pattern: matching corners.">
@@ -85,10 +85,10 @@
     linear: (x) => x,
   };
   const PERSONALITY: Record<FuncName, string> = {
-    sigmoid: 'Squashes any vote into 0…1 — a confidence dial. Extreme votes saturate near the ends.',
+      sigmoid: 'Squashes any vote into 0…1, a confidence dial. Extreme votes saturate near the ends.',
     relu: 'Keeps positives exactly, zeroes negatives. A hinge: simple, fast, and the modern workhorse.',
     tanh: 'Like sigmoid but centred on 0, so neurons can vote for or against (−1…1).',
-    linear: 'No bend at all — the vote passes through unchanged. Stacking these collapses to one line.',
+      linear: 'No bend at all, the vote passes through unchanged. Stacking these collapses to one line.',
   };
   let current: FuncName = 'sigmoid';
 
