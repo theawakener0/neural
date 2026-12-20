@@ -8,22 +8,22 @@
   </div>
 
   <div class="mx-auto max-w-3xl px-5 mt-10">
-    <div class="rounded-2xl border border-line bg-white/60 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-7">
+    <div class="rounded-2xl border border-line bg-paper-deep/60 shadow-[0_1px_3px_rgba(0,0,0,0.35)] p-5 md:p-7">
       <div class="dotgrid rounded-2xl border border-line/70 bg-paper/60">
         <svg id="bias-svg" viewBox="0 0 560 330" class="w-full h-auto block touch-none select-none" role="img" aria-label="Two clusters of dots and a draggable separating line">
           <defs>
             <clipPath id="bias-clip"><rect x="46" y="14" width="500" height="292" rx="8" /></clipPath>
           </defs>
-          <line x1="46" y1="306" x2="546" y2="306" stroke="#1c2321" stroke-width="1.5" opacity="0.35" />
-          <line x1="46" y1="14" x2="46" y2="306" stroke="#1c2321" stroke-width="1.5" opacity="0.35" />
+          <line x1="46" y1="306" x2="546" y2="306" stroke="#eceee9" stroke-width="1.5" opacity="0.35" />
+          <line x1="46" y1="14" x2="46" y2="306" stroke="#eceee9" stroke-width="1.5" opacity="0.35" />
           <g clip-path="url(#bias-clip)">
             <line id="bias-line-hit" x1="46" y1="306" x2="546" y2="60" stroke="transparent" stroke-width="26" style="cursor:grab" />
-            <line id="bias-line" x1="46" y1="306" x2="546" y2="60" stroke="#1c2321" stroke-width="3.5" stroke-linecap="round" />
+            <line id="bias-line" x1="46" y1="306" x2="546" y2="60" stroke="#eceee9" stroke-width="3.5" stroke-linecap="round" />
             <g id="bias-dots"></g>
           </g>
-          <circle id="bias-pin" cx="46" cy="306" r="7" fill="#FF6B4A" stroke="#1c2321" stroke-width="2" />
-          <text x="58" y="300" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5b6660">pinned at origin</text>
-          <text id="bias-drag-hint" x="400" y="292" font-family="IBM Plex Mono, monospace" font-size="12" fill="#e04e2f">← grab the line!</text>
+          <circle id="bias-pin" cx="46" cy="306" r="7" fill="#FF6B4A" stroke="#eceee9" stroke-width="2" />
+          <text x="58" y="300" font-family="IBM Plex Mono, monospace" font-size="12" fill="#a4aea6">pinned at origin</text>
+          <text id="bias-drag-hint" x="400" y="292" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ff8a70">← grab the line!</text>
         </svg>
       </div>
 
@@ -42,7 +42,7 @@
         <button id="bias-unlock" type="button" class="btn-press rounded-full bg-coral text-white font-bold px-5 py-2.5 shadow-none">Unlock the bias knob</button>
         <p id="bias-sentence" class="font-mono text-sm flex-1 min-w-[220px]">Tilt can only get you so far…</p>
         <span id="bias-stamp" class="hidden items-center gap-1.5 font-mono text-xs font-semibold text-teal-deep border border-teal/40 bg-teal/10 rounded-full px-3 py-1.5">
-          <svg class="check-draw w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L10 18 L20 6" stroke="#0a656a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="check-draw w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L10 18 L20 6" stroke="#6fd6de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           bias unlocked
         </span>
       </div>
@@ -100,12 +100,12 @@
         c.setAttribute('cx', String(px(x))); c.setAttribute('cy', String(py(y)));
         c.setAttribute('r', ok ? '8' : '8');
         c.setAttribute('fill', fill);
-        c.setAttribute('stroke', ok ? '#1c2321' : '#e04e2f'); c.setAttribute('stroke-width', ok ? '1.5' : '3.5');
+        c.setAttribute('stroke', ok ? '#eceee9' : '#ff8a70'); c.setAttribute('stroke-width', ok ? '1.5' : '3.5');
         dotsG.appendChild(c);
       }
     };
     mk(A, true, '#FF6B4A');
-    mk(B, false, '#0E8388');
+    mk(B, false, '#22adb8');
 
     // line endpoints (x=0 and x=8 in data coords)
     line.setAttribute('x1', String(px(0))); line.setAttribute('y1', String(py(b)));
@@ -116,7 +116,7 @@
     // pin follows the line at x=0 once unlocked
     const pin = document.getElementById('bias-pin')!;
     pin.setAttribute('cy', String(py(b)));
-    pin.setAttribute('fill', unlocked ? '#0E8388' : '#FF6B4A');
+    pin.setAttribute('fill', unlocked ? '#22adb8' : '#FF6B4A');
 
     scoreEl.textContent = `${correct} / 12`;
     document.getElementById('bias-slope-val')!.textContent = m.toFixed(2);

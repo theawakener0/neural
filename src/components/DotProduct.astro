@@ -8,26 +8,26 @@
   </div>
 
   <div class="mx-auto max-w-5xl px-5 mt-10">
-    <div class="rounded-2xl border border-line bg-white/70 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-8">
+    <div class="rounded-2xl border border-line bg-paper-deep/70 shadow-[0_1px_3px_rgba(0,0,0,0.35)] p-5 md:p-8">
       <div class="grid md:grid-cols-[1.35fr_1fr] gap-6 items-start">
         <div class="dotgrid rounded-2xl border border-line/70 bg-paper/60">
           <svg id="v-svg" viewBox="0 0 540 350" class="w-full h-auto block touch-none select-none" role="img" aria-label="Two vectors from a common origin. Drag the coral vector tip.">
             <defs>
-              <marker id="v-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0e8388" /></marker>
+              <marker id="v-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#22adb8" /></marker>
               <marker id="v-arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f06444" /></marker>
             </defs>
-            <line id="v-axis-x" x1="70" y1="230" x2="515" y2="230" stroke="#21261f" stroke-width="1.5" opacity="0.35" />
-            <line id="v-axis-y" x1="130" y1="330" x2="130" y2="25" stroke="#21261f" stroke-width="1.5" opacity="0.35" />
-            <path id="v-arc" d="" fill="none" stroke="#5f6a64" stroke-width="1.5" stroke-dasharray="3 3" />
-            <line id="v-proj" x1="0" y1="0" x2="0" y2="0" stroke="#21261f" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55" />
-            <line id="v-along" x1="130" y1="230" x2="130" y2="230" stroke="#0e8388" stroke-width="7" stroke-linecap="round" opacity="0.35" />
-            <line id="v-bvec" x1="130" y1="230" x2="130" y2="230" stroke="#0e8388" stroke-width="3.5" marker-end="url(#v-arrow-teal)" />
+            <line id="v-axis-x" x1="70" y1="230" x2="515" y2="230" stroke="#eceee9" stroke-width="1.5" opacity="0.35" />
+            <line id="v-axis-y" x1="130" y1="330" x2="130" y2="25" stroke="#eceee9" stroke-width="1.5" opacity="0.35" />
+            <path id="v-arc" d="" fill="none" stroke="#a4aea6" stroke-width="1.5" stroke-dasharray="3 3" />
+            <line id="v-proj" x1="0" y1="0" x2="0" y2="0" stroke="#eceee9" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55" />
+            <line id="v-along" x1="130" y1="230" x2="130" y2="230" stroke="#22adb8" stroke-width="7" stroke-linecap="round" opacity="0.35" />
+            <line id="v-bvec" x1="130" y1="230" x2="130" y2="230" stroke="#22adb8" stroke-width="3.5" marker-end="url(#v-arrow-teal)" />
             <line id="v-avec" x1="130" y1="230" x2="130" y2="230" stroke="#f06444" stroke-width="3.5" marker-end="url(#v-arrow-coral)" />
             <circle id="v-tip-hit" r="20" fill="transparent" style="cursor:grab" />
-            <circle id="v-tip" r="10" fill="#f06444" stroke="#21261f" stroke-width="2" style="pointer-events:none" />
-            <circle cx="130" cy="230" r="5" fill="#21261f" />
-            <text x="140" y="252" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5f6a64">origin</text>
-            <text id="v-blabel" x="0" y="0" font-family="IBM Plex Mono, monospace" font-size="12" fill="#0a656a">fixed weights B</text>
+            <circle id="v-tip" r="10" fill="#f06444" stroke="#eceee9" stroke-width="2" style="pointer-events:none" />
+            <circle cx="130" cy="230" r="5" fill="#eceee9" />
+            <text x="140" y="252" font-family="IBM Plex Mono, monospace" font-size="12" fill="#a4aea6">origin</text>
+            <text id="v-blabel" x="0" y="0" font-family="IBM Plex Mono, monospace" font-size="12" fill="#6fd6de">fixed weights B</text>
           </svg>
         </div>
 
@@ -41,11 +41,11 @@
           </div>
                     <p id="v-verdict" class="text-ink/90 leading-relaxed min-h-[72px]">Drag the coral tip. The thick teal segment is how much of you lies along B, that length *is* the dot product.</p>
           <div class="flex flex-wrap gap-2">
-            <button id="v-preset-same" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Same direction</button>
-            <button id="v-preset-perp" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Perpendicular · dot = 0</button>
-            <button id="v-preset-opp" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Opposite</button>
+            <button id="v-preset-same" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">Same direction</button>
+            <button id="v-preset-perp" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">Perpendicular · dot = 0</button>
+            <button id="v-preset-opp" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">Opposite</button>
           </div>
-          <details class="rounded-2xl border border-line bg-white/60 p-4 group">
+          <details class="rounded-2xl border border-line bg-paper-deep/60 p-4 group">
             <summary class="font-mono text-xs font-semibold cursor-pointer text-teal-deep">Go deeper — why this runs everything</summary>
             <div class="text-sm text-ink-soft mt-3 space-y-2 leading-relaxed">
               <p>A neuron from Chapter 1 computes exactly this: its inputs are one vector, its weights are the other. “Weighted vote” and “matching score” are the same number.</p>

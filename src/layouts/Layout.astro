@@ -8,12 +8,13 @@ const { title = 'Meet the Machine Brain — a playable neural network story' } =
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
   <title>{title}</title>
   <meta name="description" content="A playful, hands-on story of how neural networks think — poke neurons, free a line with bias, feel backpropagation, then train your own." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='%23FF6B4A'/><circle cx='50' cy='50' r='14' fill='%23FAF7F1'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='%23FF6B4A'/><circle cx='50' cy='50' r='14' fill='%23121614'/></svg>" />
 </head>
 <body>
   <div id="progress" class="fixed top-0 left-0 h-1 bg-coral z-50 transition-[width] duration-100" style="width:0%"></div>
@@ -31,7 +32,7 @@ const { title = 'Meet the Machine Brain — a playable neural network story' } =
         <a class="hover:text-ink" href="#vectors">Under the hood</a>
         <a class="hover:text-ink" href="#build">Build yours</a>
       </nav>
-      <button id="sound-toggle" type="button" aria-pressed="true" class="btn-press flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1.5 text-xs font-mono font-semibold shadow-none">
+      <button id="sound-toggle" type="button" aria-pressed="true" class="btn-press flex items-center gap-2 rounded-full border border-line bg-paper-deep/70 px-3 py-1.5 text-xs font-mono font-semibold shadow-none">
         <span id="sound-icon" aria-hidden="true">♪</span><span id="sound-label">sound on</span>
       </button>
     </div>

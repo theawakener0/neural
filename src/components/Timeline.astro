@@ -9,7 +9,7 @@ import { eras } from '../data/history';
   </div>
 
   <div class="mx-auto max-w-3xl px-5 mt-10">
-    <div class="rounded-2xl border border-line bg-white/60 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-6 md:p-8">
+    <div class="rounded-2xl border border-line bg-paper-deep/60 shadow-[0_1px_3px_rgba(0,0,0,0.35)] p-6 md:p-8">
       <div class="flex items-baseline gap-4 flex-wrap">
         <span id="tl-year" class="font-display font-bold text-6xl md:text-7xl leading-none text-coral-deep">{eras[0].year}</span>
         <div>
@@ -25,7 +25,7 @@ import { eras } from '../data/history';
         <div id="tl-track" class="absolute left-1 top-1/2 -translate-y-1/2 h-[3px] bg-coral rounded transition-all duration-300" style="width:0%"></div>
         <div id="tl-dots" class="relative flex justify-between">
           {eras.map((e, i) => (
-            <button type="button" data-tl-dot={i} aria-label={`Jump to ${e.year}: ${e.title}`} class="tl-dot btn-press relative w-5 h-5 rounded-full border border-ink bg-white grid place-items-center">
+            <button type="button" data-tl-dot={i} aria-label={`Jump to ${e.year}: ${e.title}`} class="tl-dot btn-press relative w-5 h-5 rounded-full border border-ink bg-paper-deep grid place-items-center">
               <span class="tl-dot-inner w-1.5 h-1.5 rounded-full bg-transparent"></span>
             </button>
           ))}
@@ -35,7 +35,7 @@ import { eras } from '../data/history';
       <div class="flex justify-between font-mono text-[11px] text-ink-soft mt-1.5"><span>1943</span><span>1958</span><span>1969</span><span>1986</span><span>2012</span><span>2017</span><span>today</span></div>
 
       <div class="flex gap-2 mt-6">
-        <button id="tl-prev" type="button" class="btn-press rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold shadow-none">← Before</button>
+        <button id="tl-prev" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-4 py-2 text-sm font-semibold shadow-none">← Before</button>
         <button id="tl-next" type="button" class="btn-press rounded-full bg-ink text-paper px-4 py-2 text-sm font-bold shadow-none">After →</button>
         <span id="tl-count" class="ml-auto font-mono text-xs text-ink-soft self-center">era 1 of 7</span>
       </div>
@@ -78,7 +78,7 @@ import { eras } from '../data/history';
       const inner = d.querySelector('.tl-dot-inner') as HTMLElement;
       const active = j === idx;
       d.classList.toggle('scale-125', active);
-      (d as HTMLElement).style.background = active ? '#FF6B4A' : '#fff';
+      (d as HTMLElement).style.background = active ? '#FF6B4A' : '#1b211e';
       inner.style.background = active ? '#fff' : 'transparent';
     });
     (document.getElementById('tl-prev') as HTMLButtonElement).disabled = idx === 0;

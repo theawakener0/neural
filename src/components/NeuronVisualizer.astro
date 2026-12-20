@@ -8,11 +8,11 @@
   </div>
 
   <div class="mx-auto max-w-5xl px-5 mt-10">
-    <div class="rounded-2xl border border-line bg-white/70 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-8" aria-label="Interactive neuron playground">
+    <div class="rounded-2xl border border-line bg-paper-deep/70 shadow-[0_1px_3px_rgba(0,0,0,0.35)] p-5 md:p-8" aria-label="Interactive neuron playground">
       <div class="flex flex-wrap gap-2 mb-6">
-        <button data-nv-preset="cat" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Definitely a cat</button>
-        <button data-nv-preset="not" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Definitely not</button>
-        <button data-nv-preset="mystery" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">A mystery…</button>
+        <button data-nv-preset="cat" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">Definitely a cat</button>
+        <button data-nv-preset="not" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">Definitely not</button>
+        <button data-nv-preset="mystery" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">A mystery…</button>
         <span class="ml-auto font-mono text-xs text-ink-soft self-center hidden sm:block">weights shown as wire thickness</span>
       </div>
 
@@ -20,15 +20,15 @@
         <svg id="nv-wires" class="pointer-events-none absolute inset-0 w-full h-full hidden md:block" aria-hidden="true"></svg>
         <!-- inputs -->
         <div class="space-y-4 relative z-10" id="nv-inputs">
-          <div class="nv-row rounded-2xl border border-line bg-white/80 p-3 transition-shadow">
+          <div class="nv-row rounded-2xl border border-line bg-paper-deep/80 p-3 transition-shadow">
             <div class="flex justify-between text-sm font-semibold"><label for="nv-ears">Pointy ears</label><span class="font-mono text-xs text-ink-soft">weight 0.6</span></div>
             <input id="nv-ears" type="range" min="0" max="10" step="1" value="8" class="w-full mt-2" />
           </div>
-          <div class="nv-row rounded-2xl border border-line bg-white/80 p-3 transition-shadow">
+          <div class="nv-row rounded-2xl border border-line bg-paper-deep/80 p-3 transition-shadow">
             <div class="flex justify-between text-sm font-semibold"><label for="nv-whiskers">Whiskers</label><span class="font-mono text-xs text-ink-soft">weight 1.0</span></div>
             <input id="nv-whiskers" type="range" min="0" max="10" step="1" value="7" class="w-full mt-2" />
           </div>
-          <div class="nv-row rounded-2xl border border-line bg-white/80 p-3 transition-shadow">
+          <div class="nv-row rounded-2xl border border-line bg-paper-deep/80 p-3 transition-shadow">
             <div class="flex justify-between text-sm font-semibold"><label for="nv-purr">Purring</label><span class="font-mono text-xs text-ink-soft">weight 1.4</span></div>
             <p class="font-mono text-[10px] text-coral-deep mt-0.5">loudest clue ↑</p>
             <input id="nv-purr" type="range" min="0" max="10" step="1" value="3" class="w-full mt-2" />
@@ -44,7 +44,7 @@
 
         <!-- neuron -->
         <div class="flex flex-col items-center relative z-10">
-          <button id="nv-fire" type="button" class="btn-press relative w-36 h-36 md:w-40 md:h-40 rounded-full border border-ink grid place-items-center text-center overflow-hidden bg-white" aria-label="Fire the neuron">
+          <button id="nv-fire" type="button" class="btn-press relative w-36 h-36 md:w-40 md:h-40 rounded-full border border-ink grid place-items-center text-center overflow-hidden bg-paper-deep" aria-label="Fire the neuron">
             <span id="nv-fill" class="absolute inset-x-0 bottom-0 bg-teal/25 transition-all duration-500" style="height:0%"></span>
             <span class="relative">
               <span id="nv-pct" class="font-mono font-semibold text-2xl block">0%</span>
@@ -60,10 +60,10 @@
         <!-- output -->
         <div class="flex flex-col items-center text-center relative z-10">
           <div id="nv-lamp" class="w-24 h-24 rounded-full border border-ink shadow-none grid place-items-center bg-paper-deep transition-all duration-300 overflow-hidden relative">
-            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#21261f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#eceee9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M13 19 L11 8 L21 13" /><path d="M35 19 L37 8 L27 13" />
               <circle cx="24" cy="27" r="12" />
-              <circle cx="20" cy="26" r="1" fill="#21261f" /><circle cx="28" cy="26" r="1" fill="#21261f" />
+              <circle cx="20" cy="26" r="1" fill="#eceee9" /><circle cx="28" cy="26" r="1" fill="#eceee9" />
               <path d="M14 29 L8 31 M14 32 L9 35 M34 29 L40 31 M34 32 L39 35" stroke-width="1.2" opacity="0.6" />
             </svg>
           </div>
@@ -144,7 +144,7 @@
       const rr = row.getBoundingClientRect();
       const sy = rr.top - box.top + rr.height / 2;
       const [ex, ey] = circlePointForY(sy + (cy - sy) * blends[i]);
-      mkWire(rr.right - box.left, sy, ex, ey, widths[i], '#21261f', opacities[i]);
+      mkWire(rr.right - box.left, sy, ex, ey, widths[i], '#eceee9', opacities[i]);
     });
     // bias: a dotted coral diagonal, visually distinct from the clue wires
     const biasRow = $('nv-bias-row').getBoundingClientRect();
@@ -160,7 +160,7 @@
       const c = document.createElementNS(SVGNS, 'circle');
       c.setAttribute('r', '6');
       c.setAttribute('fill', '#f06444');
-      c.setAttribute('stroke', '#21261f');
+      c.setAttribute('stroke', '#eceee9');
       wiresSvg.appendChild(c);
       const t0 = performance.now();
       const step = (t: number) => {

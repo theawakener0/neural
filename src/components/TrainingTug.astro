@@ -8,11 +8,11 @@
   </div>
 
   <div class="mx-auto max-w-3xl px-5 mt-10">
-    <div class="rounded-2xl border border-line bg-white/60 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-7">
+    <div class="rounded-2xl border border-line bg-paper-deep/60 shadow-[0_1px_3px_rgba(0,0,0,0.35)] p-5 md:p-7">
       <div class="flex flex-wrap items-center gap-3 mb-4">
         <p class="font-mono text-xs uppercase tracking-widest text-ink-soft w-full sm:w-auto">Place your bet first:</p>
-        <button id="tug-bet-learn" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">It’ll figure it out</button>
-        <button id="tug-bet-stuck" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">It’ll stay stuck</button>
+        <button id="tug-bet-learn" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">It’ll figure it out</button>
+        <button id="tug-bet-stuck" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">It’ll stay stuck</button>
         <span id="tug-bet-note" class="font-mono text-xs text-ink-soft"></span>
       </div>
 
@@ -20,11 +20,11 @@
         <svg id="tug-svg" viewBox="0 0 560 300" class="w-full h-auto block" role="img" aria-label="Dots being sorted by a learning boundary line">
           <defs><clipPath id="tug-clip"><rect x="30" y="12" width="500" height="260" rx="8" /></clipPath></defs>
           <g clip-path="url(#tug-clip)">
-            <line id="tug-line" x1="480" y1="272" x2="280" y2="12" stroke="#1c2321" stroke-width="3.5" stroke-linecap="round" />
+            <line id="tug-line" x1="480" y1="272" x2="280" y2="12" stroke="#eceee9" stroke-width="3.5" stroke-linecap="round" />
             <g id="tug-dots"></g>
           </g>
-          <line x1="30" y1="272" x2="530" y2="272" stroke="#1c2321" stroke-width="1.5" opacity="0.35" />
-          <text x="392" y="34" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5b6660">the boundary</text>
+          <line x1="30" y1="272" x2="530" y2="272" stroke="#eceee9" stroke-width="1.5" opacity="0.35" />
+          <text x="392" y="34" font-family="IBM Plex Mono, monospace" font-size="12" fill="#a4aea6">the boundary</text>
         </svg>
       </div>
 
@@ -36,8 +36,8 @@
         </div>
         <div class="flex items-center gap-2 ml-auto">
           <span class="text-sm text-ink-soft">dials:</span>
-          <span id="tug-dial1" class="inline-block w-7 h-7 rounded-full border border-ink bg-white relative" aria-hidden="true"><span class="absolute left-1/2 top-[2px] w-[3px] h-[9px] bg-coral rounded"></span></span>
-          <span id="tug-dial2" class="inline-block w-7 h-7 rounded-full border border-ink bg-white relative" aria-hidden="true"><span class="absolute left-1/2 top-[2px] w-[3px] h-[9px] bg-teal rounded"></span></span>
+          <span id="tug-dial1" class="inline-block w-7 h-7 rounded-full border border-ink bg-paper-deep relative" aria-hidden="true"><span class="absolute left-1/2 top-[2px] w-[3px] h-[9px] bg-coral rounded"></span></span>
+          <span id="tug-dial2" class="inline-block w-7 h-7 rounded-full border border-ink bg-paper-deep relative" aria-hidden="true"><span class="absolute left-1/2 top-[2px] w-[3px] h-[9px] bg-teal rounded"></span></span>
         </div>
       </div>
 
@@ -106,13 +106,13 @@
         const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         dot.setAttribute('cx', String(px(x))); dot.setAttribute('cy', String(py(y)));
         dot.setAttribute('r', '8'); dot.setAttribute('fill', fill);
-        dot.setAttribute('stroke', '#1c2321'); dot.setAttribute('stroke-width', bad ? '3' : '1.5');
+        dot.setAttribute('stroke', '#eceee9'); dot.setAttribute('stroke-width', bad ? '3' : '1.5');
         g.appendChild(dot);
         dotsG.appendChild(g);
         idx++;
       }
     };
-    draw(TEAL, 0, '#0E8388');
+    draw(TEAL, 0, '#22adb8');
     draw(CORAL, 1, '#FF6B4A');
 
     // boundary line through (c,0) and (c-10k,10)

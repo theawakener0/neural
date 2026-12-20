@@ -8,7 +8,7 @@
   </div>
 
   <div class="mx-auto max-w-5xl px-5 mt-10">
-    <div class="rounded-2xl border border-line bg-white/60 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-8">
+    <div class="rounded-2xl border border-line bg-paper-deep/60 shadow-[0_1px_3px_rgba(0,0,0,0.35)] p-5 md:p-8">
       <div class="grid lg:grid-cols-2 gap-8">
         <!-- drawing pad -->
         <div>
@@ -17,18 +17,18 @@
               <button id="dc-mode-test" type="button" class="btn-press rounded-full px-4 py-1.5 text-sm font-bold">Test it</button>
               <button id="dc-mode-teach" type="button" class="btn-press rounded-full px-4 py-1.5 text-sm font-bold bg-ink text-paper">Teach it</button>
             </div>
-            <button id="dc-clear" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Clear pad</button>
+            <button id="dc-clear" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">Clear pad</button>
           </div>
 
-          <div class="dotgrid rounded-2xl border border-line bg-white max-w-[340px] mx-auto">
+          <div class="dotgrid rounded-2xl border border-line bg-paper-deep max-w-[340px] mx-auto">
             <canvas id="dc-pad" width="320" height="320" class="w-full aspect-square block touch-none cursor-crosshair rounded-2xl" aria-label="Drawing pad. Draw a circle, triangle, or square with your mouse or finger."></canvas>
           </div>
 
           <div class="flex items-center justify-center gap-2 mt-3 text-sm">
             <span class="text-ink-soft font-mono text-xs">can’t draw? stamp a test:</span>
-            <button data-dc-stamp="0" type="button" class="btn-press rounded-full border border-line bg-white w-9 h-9 font-bold shadow-none" aria-label="Stamp a circle">○</button>
-            <button data-dc-stamp="1" type="button" class="btn-press rounded-full border border-line bg-white w-9 h-9 font-bold shadow-none" aria-label="Stamp a triangle">△</button>
-            <button data-dc-stamp="2" type="button" class="btn-press rounded-full border border-line bg-white w-9 h-9 font-bold shadow-none" aria-label="Stamp a square">□</button>
+            <button data-dc-stamp="0" type="button" class="btn-press rounded-full border border-line bg-paper-deep w-9 h-9 font-bold shadow-none" aria-label="Stamp a circle">○</button>
+            <button data-dc-stamp="1" type="button" class="btn-press rounded-full border border-line bg-paper-deep w-9 h-9 font-bold shadow-none" aria-label="Stamp a triangle">△</button>
+            <button data-dc-stamp="2" type="button" class="btn-press rounded-full border border-line bg-paper-deep w-9 h-9 font-bold shadow-none" aria-label="Stamp a square">□</button>
           </div>
           <p id="dc-pad-hint" class="text-center text-sm text-ink-soft mt-3">Teach mode: draw a shape, then tap its name below. Your drawings count triple.</p>
         </div>
@@ -64,9 +64,9 @@
           <div class="rounded-2xl border border-line p-4">
             <p class="font-mono text-[11px] uppercase tracking-widest text-ink-soft mb-2">Try to break it</p>
             <div class="flex flex-wrap gap-2">
-              <button data-dc-dare="Draw the messiest triangle you can — one shaky side is fine." type="button" class="btn-press rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold shadow-none">Messy triangle</button>
-              <button data-dc-dare="Draw a tiny circle in the corner. Size shouldn’t matter… should it?" type="button" class="btn-press rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold shadow-none">Tiny corner circle</button>
-              <button data-dc-dare="Draw a square balanced on one corner. Is that still a square to the net?" type="button" class="btn-press rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold shadow-none">Diamond “square”</button>
+              <button data-dc-dare="Draw the messiest triangle you can — one shaky side is fine." type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3 py-1.5 text-sm font-semibold shadow-none">Messy triangle</button>
+              <button data-dc-dare="Draw a tiny circle in the corner. Size shouldn’t matter… should it?" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3 py-1.5 text-sm font-semibold shadow-none">Tiny corner circle</button>
+              <button data-dc-dare="Draw a square balanced on one corner. Is that still a square to the net?" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3 py-1.5 text-sm font-semibold shadow-none">Diamond “square”</button>
             </div>
                         <p id="dc-dare-msg" class="text-sm text-ink-soft mt-2.5">When it fails, teach it that exact drawing, that’s how real nets improve.</p>
           </div>
@@ -75,28 +75,28 @@
     </div>
 
     <!-- model card -->
-    <div class="mt-6 rounded-2xl border border-ink bg-ink text-paper p-6 md:p-8 shadow-none relative overflow-hidden">
+    <div class="mt-6 rounded-2xl border border-line bg-paper-deep text-ink p-6 md:p-8 shadow-none relative overflow-hidden">
       <div class="flex flex-wrap items-start gap-4">
         <div class="flex-1 min-w-[240px]">
-          <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-paper/60">Certificate · handmade by you</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">Certificate · handmade by you</p>
           <div class="flex items-center gap-2 mt-1.5">
             <span class="font-display font-bold text-2xl md:text-3xl" id="dc-net-name-display">Shape Whisperer</span>
             <label class="sr-only" for="dc-net-name">Name your network</label>
-            <input id="dc-net-name" type="text" value="Shape Whisperer" maxlength="24" class="bg-transparent border-b border-paper/40 font-mono text-xs py-1 w-36 outline-none focus:border-coral" aria-label="Name your network" />
+            <input id="dc-net-name" type="text" value="Shape Whisperer" maxlength="24" class="bg-transparent border-b border-line font-mono text-xs py-1 w-36 outline-none focus:border-coral" aria-label="Name your network" />
           </div>
-          <p class="font-mono text-xs text-paper/70 mt-2">16×16 pixel eyes → 20 hidden neurons → 3 guesses</p>
-                    <p class="text-paper/80 text-sm mt-4 max-w-md">Dials nudged by mistakes on the starter pack and your own drawings (yours count triple), just like Chapter 3, only thousands of tiny tugs.</p>
+          <p class="font-mono text-xs text-ink-soft mt-2">16×16 pixel eyes → 20 hidden neurons → 3 guesses</p>
+                    <p class="text-ink/80 text-sm mt-4 max-w-md">Dials nudged by mistakes on the starter pack and your own drawings (yours count triple), just like Chapter 3, only thousands of tiny tugs.</p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center font-mono">
-          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-mine" class="text-xl font-semibold">0</p><p class="text-[10px] uppercase tracking-widest text-paper/60 mt-0.5">you taught</p></div>
-          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-starter" class="text-xl font-semibold">24</p><p class="text-[10px] uppercase tracking-widest text-paper/60 mt-0.5">starter pack</p></div>
-          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-mistakes" class="text-xl font-semibold">–</p><p class="text-[10px] uppercase tracking-widest text-paper/60 mt-0.5">mistakes</p></div>
-          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-acc" class="text-xl font-semibold">–</p><p id="dc-acc-label" class="text-[10px] uppercase tracking-widest text-paper/60 mt-0.5">your drawings</p></div>
+          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-mine" class="text-xl font-semibold">0</p><p class="text-[10px] uppercase tracking-widest text-ink-soft mt-0.5">you taught</p></div>
+          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-starter" class="text-xl font-semibold">24</p><p class="text-[10px] uppercase tracking-widest text-ink-soft mt-0.5">starter pack</p></div>
+          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-mistakes" class="text-xl font-semibold">–</p><p class="text-[10px] uppercase tracking-widest text-ink-soft mt-0.5">mistakes</p></div>
+          <div class="rounded-xl bg-white/10 px-4 py-3"><p id="dc-stat-acc" class="text-xl font-semibold">–</p><p id="dc-acc-label" class="text-[10px] uppercase tracking-widest text-ink-soft mt-0.5">your drawings</p></div>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-3 mt-5">
         <div id="dc-gallery" class="flex gap-2 flex-wrap items-center">
-          <span id="dc-gallery-empty" class="font-mono text-xs text-paper/50">your taught drawings will appear here…</span>
+          <span id="dc-gallery-empty" class="font-mono text-xs text-ink-soft">your taught drawings will appear here…</span>
         </div>
         <span id="dc-stamp" class="hidden ml-auto items-center gap-1.5 font-mono text-xs font-semibold border border-teal/60 bg-teal/20 text-teal-100 rounded-full px-3 py-1.5">
           <svg class="check-draw w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L10 18 L20 6" stroke="#7dd3d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -255,14 +255,14 @@
     drawing = true;
     const p = padPos(e);
     lastX = p.x; lastY = p.y;
-    ctx.strokeStyle = '#1c2321'; ctx.lineWidth = 15;
+    ctx.strokeStyle = '#eceee9'; ctx.lineWidth = 15;
     ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.1, p.y + 0.1); ctx.stroke();
     pad.setPointerCapture(e.pointerId);
   });
   pad.addEventListener('pointermove', (e) => {
     if (!drawing) return;
     const p = padPos(e);
-    ctx.strokeStyle = '#1c2321'; ctx.lineWidth = 15;
+    ctx.strokeStyle = '#eceee9'; ctx.lineWidth = 15;
     ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke();
     lastX = p.x; lastY = p.y;
     hasInk = true;
@@ -279,7 +279,7 @@
     b.addEventListener('click', () => {
       clearPad();
       const kind = Number((b as HTMLElement).dataset.dcStamp);
-      ctx.strokeStyle = '#1c2321'; ctx.lineWidth = 15;
+      ctx.strokeStyle = '#eceee9'; ctx.lineWidth = 15;
       ctx.beginPath();
       if (kind === 0) ctx.arc(160, 160, 92, 0, Math.PI * 2);
       else if (kind === 1) { ctx.moveTo(160, 62); ctx.lineTo(248, 232); ctx.lineTo(72, 232); ctx.closePath(); }
@@ -344,7 +344,7 @@
       $('dc-gallery-empty')?.remove();
       const img = document.createElement('img');
       img.src = thumb; img.alt = `Your ${LABELS[label]} drawing`;
-      img.className = 'w-12 h-12 rounded-lg border border-paper/30 bg-white object-contain p-0.5';
+      img.className = 'w-12 h-12 rounded-lg border border-line bg-paper-deep object-contain p-0.5';
       $('dc-gallery').prepend(img);
       paintCounts();
       pop(0.5 + label * 0.15);

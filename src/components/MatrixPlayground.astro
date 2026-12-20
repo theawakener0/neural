@@ -8,26 +8,26 @@
   </div>
 
   <div class="mx-auto max-w-5xl px-5 mt-10">
-    <div class="rounded-2xl border border-line bg-white/70 shadow-[0_1px_3px_rgba(33,38,31,0.06)] p-5 md:p-8">
+    <div class="rounded-2xl border border-line bg-paper-deep/70 shadow-[0_1px_3px_rgba(0,0,0,0.35)] p-5 md:p-8">
       <div class="grid md:grid-cols-[1fr_1.15fr] gap-6 items-start">
         <div class="dotgrid rounded-2xl border border-line/70 bg-paper/60">
           <svg id="m-svg" viewBox="0 0 360 330" class="w-full h-auto block" role="img" aria-label="A grid morphed by a matrix">
             <g id="m-grid"></g>
-            <line id="m-basis1" x1="180" y1="165" x2="180" y2="165" stroke="#0e8388" stroke-width="3.5" stroke-linecap="round" />
+            <line id="m-basis1" x1="180" y1="165" x2="180" y2="165" stroke="#22adb8" stroke-width="3.5" stroke-linecap="round" />
             <line id="m-basis2" x1="180" y1="165" x2="180" y2="165" stroke="#f06444" stroke-width="3.5" stroke-linecap="round" />
-            <line id="m-vec" x1="180" y1="165" x2="180" y2="165" stroke="#21261f" stroke-width="2" stroke-dasharray="5 4" opacity="0.6" />
-            <line id="m-vec-out" x1="180" y1="165" x2="180" y2="165" stroke="#21261f" stroke-width="3.5" stroke-linecap="round" />
-            <circle cx="180" cy="165" r="4" fill="#21261f" />
-            <text x="330" y="325" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5f6a64">teal/coral = transformed axes</text>
+            <line id="m-vec" x1="180" y1="165" x2="180" y2="165" stroke="#eceee9" stroke-width="2" stroke-dasharray="5 4" opacity="0.6" />
+            <line id="m-vec-out" x1="180" y1="165" x2="180" y2="165" stroke="#eceee9" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="180" cy="165" r="4" fill="#eceee9" />
+            <text x="330" y="325" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a4aea6">teal/coral = transformed axes</text>
           </svg>
         </div>
 
         <div class="space-y-4">
           <div class="flex flex-wrap gap-2">
-            <button data-m-preset="identity" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Identity</button>
-            <button data-m-preset="rotate" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Rotate 45°</button>
-            <button data-m-preset="squash" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Squash flat</button>
-            <button data-m-preset="flip" type="button" class="btn-press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold shadow-none">Flip</button>
+            <button data-m-preset="identity" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">Identity</button>
+            <button data-m-preset="rotate" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">Rotate 45°</button>
+            <button data-m-preset="squash" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">Squash flat</button>
+            <button data-m-preset="flip" type="button" class="btn-press rounded-full border border-line bg-paper-deep px-3.5 py-1.5 text-sm font-semibold shadow-none">Flip</button>
           </div>
 
           <div class="rounded-2xl border border-line bg-paper/70 p-4">
@@ -50,7 +50,7 @@
 
                     <p class="text-ink/90 leading-relaxed"><span class="font-mono text-sm">determinant = <span id="m-det" class="font-semibold text-ink">1.0</span></span><br /><span id="m-verdict">Area preserved, the plane is only turned.</span></p>
 
-          <details class="rounded-2xl border border-line bg-white/60 p-4">
+          <details class="rounded-2xl border border-line bg-paper-deep/60 p-4">
             <summary class="font-mono text-xs font-semibold cursor-pointer text-teal-deep">Go deeper — rows meet columns</summary>
             <div class="text-sm text-ink-soft mt-3 space-y-2 leading-relaxed">
               <p>Every output is one row dotted with the input — Chapter 4, repeated per neuron. Multiply a whole batch of inputs and you get the famous <span class="font-mono text-ink">y = Wx + b</span>: W mixes, b shifts (Chapter 2's bias, one per row).</p>
@@ -100,8 +100,8 @@
         const [vx, vy] = apply(g, t); const [vpx, vpy] = px(vx, vy); vPts.push(`${vpx.toFixed(1)},${vpy.toFixed(1)}`);
       }
       const major = g === 0;
-      html += `<polyline points="${hPts.join(' ')}" fill="none" stroke="#21261f" stroke-width="${major ? 1.4 : 0.9}" opacity="${major ? 0.4 : 0.18}" />`;
-      html += `<polyline points="${vPts.join(' ')}" fill="none" stroke="#21261f" stroke-width="${major ? 1.4 : 0.9}" opacity="${major ? 0.4 : 0.18}" />`;
+      html += `<polyline points="${hPts.join(' ')}" fill="none" stroke="#eceee9" stroke-width="${major ? 1.4 : 0.9}" opacity="${major ? 0.4 : 0.18}" />`;
+      html += `<polyline points="${vPts.join(' ')}" fill="none" stroke="#eceee9" stroke-width="${major ? 1.4 : 0.9}" opacity="${major ? 0.4 : 0.18}" />`;
     }
     grid.innerHTML = html;
 
