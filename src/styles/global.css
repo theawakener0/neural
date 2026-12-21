@@ -124,6 +124,12 @@ input[type="range"]:focus-visible {
   animation: draw-check 500ms ease forwards;
 }
 
+/* Hero brain — engraving plate */
+.hero-brain-blend {
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 82% 86% at 50% 48%, black 68%, transparent 99%);
+  mask-image: radial-gradient(ellipse 82% 86% at 50% 48%, black 68%, transparent 99%);
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .pulse-dot { animation: none; }
