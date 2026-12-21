@@ -11,7 +11,7 @@ export const eras: Era[] = [
     year: 1943,
     title: 'The first artificial neuron',
     who: 'McCulloch & Pitts',
-    body: 'Two scientists build the first mathematical model of a neuron — a tiny on/off switch that adds up signals and fires. Proof that simple units could compute.',
+    body: 'Two scientists build the first mathematical model of a neuron, a tiny on/off switch that adds up signals and fires. Proof that simple units could compute.',
     changed: 'A neuron became something you could build.',
   },
   {
@@ -46,14 +46,14 @@ export const eras: Era[] = [
     year: 2017,
     title: 'Transformers pay attention',
     who: 'Google researchers',
-    body: '“Attention Is All You Need” lets networks weigh which words matter to each other — no matter how far apart. Language models take off.',
+    body: '“Attention Is All You Need” lets networks weigh which words matter to each other, no matter how far apart. Language models take off.',
     changed: 'Machines started reading whole books at once.',
   },
   {
-    year: 2024,
+    year: 2026,
     title: 'AI everywhere',
     who: 'Everyone, now',
-    body: 'Chatbots, image generators, voice assistants — all built from the same layered neurons, weights, biases, and backpropagation you just played with.',
+    body: 'Chatbots, image generators, voice assistants, all built from the same layered neurons, weights, biases, and backpropagation you just played with.',
     changed: 'The ideas from 1943 now live in your pocket.',
   },
 ];
